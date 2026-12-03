@@ -594,6 +594,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       {...props}
       ref={ref}
       role="tablist"
+      tabIndex={props.tabIndex ?? -1}
       onKeyDown={event => {
         onKeyDown?.(event);
         if (event.defaultPrevented || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
