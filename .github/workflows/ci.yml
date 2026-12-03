@@ -19,7 +19,7 @@ concurrency:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -51,8 +51,15 @@ jobs:
       - name: Build documentation site
         run: pnpm --filter vite-example build
 
+      # Keep Node 20 coverage above; current Playwright requires Node 22 or newer.
+      - name: Setup Node.js for browser checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
       - name: Install pinned browser test tooling in CI workspace
-        run: pnpm add -Dw playwright@1.51.1 && pnpm exec playwright install --with-deps chromium
+        run: pnpm add -Dw --save-exact playwright@1.64.1 && pnpm exec playwright install --with-deps chromium
 
       - name: Browser component smoke at mobile and desktop widths
         run: |

@@ -8,6 +8,8 @@ import { DialogPortal } from './DialogPortal';
 import { surface, visual } from '../../utils/visual';
 import type { DialogContentProps } from './dialog.types';
 
+const useClientLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
+
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>((props, forwardedRef) => {
   const {
     forceMount = false,
@@ -41,33 +43,40 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
   const localRef = React.useRef<HTMLDivElement | null>(null);
   useLayerMotion(open, localRef);
 
-  React.useEffect(() => {
-    if (!open || typeof document === 'undefined') {
-      return;
-    }
+  useClientLayoutEffect(() => {
+    if (!open || typeof document === 'undefined') return;
+    const node = localRef.current;
+    if (!node) return;
+    const previousActiveElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    const previousActiveElement =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-    const frame = window.requestAnimationFrame(() => {
-      const node = localRef.current;
-
-      if (!node) {
-        return;
-      }
-
-      const focusTarget = getFirstFocusableElement(node) ?? node;
-      focusTarget.focus();
-    });
+    // Focus before paint; a deferred frame can lose the first Escape keystroke.
+    (getFirstFocusableElement(node) ?? node).focus({ preventScroll: true });
 
     return () => {
-      window.cancelAnimationFrame(frame);
-
       if (restoreFocus) {
-        previousActiveElement?.focus();
+        const target = previousActiveElement?.isConnected ? previousActiveElement : triggerRef.current;
+        target?.focus({ preventScroll: true });
       }
     };
-  }, [open, restoreFocus]);
+  }, [open, restoreFocus, triggerRef]);
+
+  useClientLayoutEffect(() => {
+    if (!open || !modal || !dismissible || typeof document === 'undefined') return;
+    const handleOutsideEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      const node = localRef.current;
+      if (!node || !(event.target instanceof Node) || node.contains(event.target)) return;
+      // Do not steal Escape from a different active dialog.
+      if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog[open]')) return;
+      onEscapeKeyDown?.(event);
+      if (!event.defaultPrevented) {
+        event.preventDefault();
+        setOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleOutsideEscape);
+    return () => document.removeEventListener('keydown', handleOutsideEscape);
+  }, [open, modal, dismissible, onEscapeKeyDown, setOpen]);
 
   React.useEffect(() => {
     if (!open || !modal || typeof document === 'undefined') {
