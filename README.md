@@ -60,7 +60,7 @@
 
 Version 0.2.0 includes form, navigation and presentation components with overridable styles. See the [component catalog](./docs/COMPONENT-CATALOG.md).
 
-The proposed next release adds an [Accordion](./docs/ACCORDION.md).
+The proposed next release adds [Accordion](./docs/ACCORDION.md), Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [the new primitives API](./docs/PRIMITIVES.md). New primitives have no decorative default styles.
 
 ## Component Atlas
 

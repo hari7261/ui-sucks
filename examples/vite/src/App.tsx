@@ -85,8 +85,7 @@ const pageStyle: React.CSSProperties = {
   margin: 0,
   padding: '48px 20px',
   fontFamily: '"IBM Plex Sans", "Segoe UI", sans-serif',
-  background:
-    'radial-gradient(circle at top left, rgba(0, 121, 140, 0.18), transparent 28%), linear-gradient(135deg, #f6f1e8 0%, #efe7d8 100%)',
+  background: '#f6f1e8',
   color: '#182026',
 };
 

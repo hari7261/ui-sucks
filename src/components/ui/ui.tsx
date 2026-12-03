@@ -786,7 +786,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             position: 'absolute',
             inset: 0,
             width: `${percent}%`,
-            background: `linear-gradient(90deg, ${tokens.mint}, ${tokens.accent})`,
+            background: tokens.mint,
           }}
         />
       </div>
@@ -808,8 +808,7 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
         {
           height: 14,
           borderRadius: 8,
-          background:
-            'linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.08) 100%)',
+          background: tokens.glassStrong,
         },
         style,
       )}

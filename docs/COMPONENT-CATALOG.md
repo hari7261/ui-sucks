@@ -12,4 +12,6 @@ The core is React-based; the additional UI exports provide overridable inline st
 
 Accordion: unstyled, controlled/uncontrolled, single or multiple expansion, keyboard navigation. See [Accordion](./ACCORDION.md).
 
-Remaining candidates: Combobox, Tooltip, Popover, Dropdown Menu, Drawer, Command Palette, Table, Bento Grid, Navbar, Icon Button. These are not promised as released APIs.
+Additional proposed primitives: Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [Primitives API](./PRIMITIVES.md).
+
+Remaining candidates: Command Palette, Table, Bento Grid, Navbar, Icon Button. These are not promised as released APIs.
