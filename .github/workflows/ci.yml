@@ -44,3 +44,34 @@ jobs:
 
       - name: Validate
         run: pnpm smoke
+
+      - name: Build Vite example
+        run: pnpm --filter vite-example build
+
+      - name: Build Next.js example
+        run: pnpm --filter nextjs-example build
+
+      - name: Verify package exports
+        run: node scripts/check-exports.mjs
+
+  react-19:
+    name: React 19 runtime compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 10.6.5
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install React 19 in isolated CI workspace
+        run: pnpm add -Dw react@19 react-dom@19 @types/react@19 @types/react-dom@19
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: node scripts/check-exports.mjs

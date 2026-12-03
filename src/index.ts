@@ -94,3 +94,21 @@ export type {
 export { composeRefs } from './utils/composeRefs';
 export type { SetControllableState, UseControllableStateParams } from './utils/useControllableState';
 export { useControllableState } from './utils/useControllableState';
+
+export { Accordion } from './components/accordion';
+export type { AccordionItem, AccordionProps } from './components/accordion';
+
+export { Combobox } from './components/combobox';
+export type { ComboboxOption, ComboboxProps } from './components/combobox';
+
+export { Tooltip } from './components/tooltip';
+export type { TooltipProps } from './components/tooltip';
+
+export { Popover } from './components/popover';
+export type { PopoverProps } from './components/popover';
+
+export { DropdownMenu } from './components/dropdown-menu';
+export type { DropdownMenuItem, DropdownMenuProps } from './components/dropdown-menu';
+
+export { Drawer } from './components/drawer';
+export type { DrawerProps } from './components/drawer';

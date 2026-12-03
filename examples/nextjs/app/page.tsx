@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { PrimitiveShowcase } from '../../shared/PrimitiveShowcase';
 
 import {
   Button,
@@ -114,6 +115,8 @@ function Demo() {
           </Dialog>
         </div>
       </section>
+
+      <PrimitiveShowcase />
 
       <ToastViewport
         style={{

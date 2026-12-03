@@ -42,7 +42,37 @@
       "import": "./dist/ui.js",
       "require": "./dist/ui.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js",
+      "require": "./dist/accordion.cjs"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "import": "./dist/combobox.js",
+      "require": "./dist/combobox.cjs"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "require": "./dist/tooltip.cjs"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js",
+      "require": "./dist/popover.cjs"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/dropdown-menu.d.ts",
+      "import": "./dist/dropdown-menu.js",
+      "require": "./dist/dropdown-menu.cjs"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js",
+      "require": "./dist/drawer.cjs"
+    }
   },
   "files": [
     "dist",
@@ -128,6 +158,41 @@
     {
       "name": "toast",
       "path": "dist/toast.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "accordion",
+      "path": "dist/accordion.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "ui",
+      "path": "dist/ui.js",
+      "limit": "20 KB"
+    },
+    {
+      "name": "combobox",
+      "path": "dist/combobox.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "tooltip",
+      "path": "dist/tooltip.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "popover",
+      "path": "dist/popover.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "dropdown-menu",
+      "path": "dist/dropdown-menu.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "drawer",
+      "path": "dist/drawer.js",
       "limit": "10 KB"
     }
   ]

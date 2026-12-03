@@ -16,12 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/component-atlas.svg" alt="ui-sucks glassmorphism component atlas showing more than twenty named UI primitives in a premium roadmap visual." width="100%" />
-</p>
-
-<p align="center">
   <sub>
-    Documentation v1. The atlas visualizes the broader primitive vision. Shipping in <code>0.1.0</code> today: <strong>Button</strong>, <strong>Dialog</strong>, and <strong>Toast</strong>.
+    Documentation v1. Repository version <code>0.2.0</code> includes core primitives and additional UI components. See the component catalog for the release inventory.
   </sub>
 </p>
 
@@ -56,9 +52,15 @@
 - Queue-driven notifications
 - Auto-dismiss with pause and resume interactions
 
+## Additional UI exports
+
+Version 0.2.0 includes form, navigation and presentation components with overridable styles. See the [component catalog](./docs/COMPONENT-CATALOG.md).
+
+The proposed next release adds [Accordion](./docs/ACCORDION.md), Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [the new primitives API](./docs/PRIMITIVES.md). New primitives have no decorative default styles.
+
 ## Component Atlas
 
-The SVG atlas in this README is a visual roadmap that highlights the broader primitive direction for the repository, including:
+The [archived SVG atlas](./docs/assets/component-atlas.svg) is a visual roadmap that highlights the broader primitive direction for the repository, including:
 
 - Button
 - Icon Button
