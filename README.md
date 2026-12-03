@@ -21,7 +21,7 @@
 
 <p align="center">
   <sub>
-    Documentation v1. The atlas visualizes the broader primitive vision. Shipping in <code>0.1.0</code> today: <strong>Button</strong>, <strong>Dialog</strong>, and <strong>Toast</strong>.
+    Documentation v1. The atlas visualizes the broader primitive vision. Repository version <code>0.2.0</code> includes core primitives and additional UI components. See the component catalog for the release inventory.
   </sub>
 </p>
 
@@ -55,6 +55,12 @@
 - `ToastProvider`, `ToastViewport`, `Toast`, and `useToast`
 - Queue-driven notifications
 - Auto-dismiss with pause and resume interactions
+
+## Additional UI exports
+
+Version 0.2.0 includes form, navigation and presentation components with overridable styles. See the [component catalog](./docs/COMPONENT-CATALOG.md).
+
+The proposed next release adds an [Accordion](./docs/ACCORDION.md).
 
 ## Component Atlas
 

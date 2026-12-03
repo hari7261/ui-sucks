@@ -7,6 +7,7 @@ export default defineConfig({
     dialog: 'src/components/dialog/index.ts',
     toast: 'src/components/toast/index.ts',
     ui: 'src/components/ui/index.ts',
+    accordion: 'src/components/accordion/index.ts',
   },
   format: ['esm', 'cjs'],
   dts: true,

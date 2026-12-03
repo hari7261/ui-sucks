@@ -94,3 +94,6 @@ export type {
 export { composeRefs } from './utils/composeRefs';
 export type { SetControllableState, UseControllableStateParams } from './utils/useControllableState';
 export { useControllableState } from './utils/useControllableState';
+
+export { Accordion } from './components/accordion';
+export type { AccordionItem, AccordionProps } from './components/accordion';

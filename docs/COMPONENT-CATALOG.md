@@ -1,57 +1,15 @@
 # Component Catalog
 
-This repository currently publishes three production primitives:
+## Released in v0.2.0 (repository version)
 
-- `Button`
-- `Dialog`
-- `Toast`
+Core primitives: Button, Dialog (Trigger, Content, Title, Description, Close, Portal), Toast (Provider, Viewport, useToast).
 
-The visual SVG atlas in the README presents the broader design direction for the library and its future primitive surface.
+Additional UI exports: Alert, Avatar, AvatarGroup, Badge, Breadcrumbs (Item, Separator), Card (Header, Body, Footer), Checkbox, Divider, Input, Pagination (Item, Link), Progress, RadioGroup (RadioItem), Select, Skeleton, Switch, Tabs (List, Trigger, Content), Textarea.
 
-## Current Production Components
+The core is React-based; the additional UI exports provide overridable inline styles. See source declarations for exact props. The atlas is a roadmap, not an inventory of published npm artifacts.
 
-### Button
+## Proposed v0.3.0
 
-- Headless button primitive
-- Optional toggle state
-- Controlled and uncontrolled APIs
+Accordion: unstyled, controlled/uncontrolled, single or multiple expansion, keyboard navigation. See [Accordion](./ACCORDION.md).
 
-### Dialog
-
-- Composable trigger/content/title/description primitives
-- Modal and non-modal support
-- Focus management and keyboard dismissal
-
-### Toast
-
-- Provider and viewport model
-- Imperative enqueue API
-- Auto-dismiss behavior with pause/resume interactions
-
-## Planned Primitive Roadmap
-
-The atlas also names future candidates for the library surface:
-
-- Input
-- Textarea
-- Select
-- Combobox
-- Tooltip
-- Popover
-- Dropdown Menu
-- Tabs
-- Accordion
-- Switch
-- Checkbox
-- Radio Group
-- Avatar
-- Badge
-- Breadcrumb
-- Pagination
-- Table
-- Drawer
-- Command Palette
-- Bento Grid
-- Navbar
-
-These are roadmap items, not part of the published 0.1.0 API.
+Remaining candidates: Combobox, Tooltip, Popover, Dropdown Menu, Drawer, Command Palette, Table, Bento Grid, Navbar, Icon Button. These are not promised as released APIs.

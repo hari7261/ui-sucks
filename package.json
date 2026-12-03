@@ -42,7 +42,12 @@
       "import": "./dist/ui.js",
       "require": "./dist/ui.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js",
+      "require": "./dist/accordion.cjs"
+    }
   },
   "files": [
     "dist",
@@ -129,6 +134,16 @@
       "name": "toast",
       "path": "dist/toast.js",
       "limit": "10 KB"
+    },
+    {
+      "name": "accordion",
+      "path": "dist/accordion.js",
+      "limit": "10 KB"
+    },
+    {
+      "name": "ui",
+      "path": "dist/ui.js",
+      "limit": "20 KB"
     }
   ]
 }

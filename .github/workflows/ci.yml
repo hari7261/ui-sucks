@@ -44,3 +44,9 @@ jobs:
 
       - name: Validate
         run: pnpm smoke
+
+      - name: Build Vite example
+        run: pnpm --filter vite-example build
+
+      - name: Build Next.js example
+        run: pnpm --filter nextjs-example build
