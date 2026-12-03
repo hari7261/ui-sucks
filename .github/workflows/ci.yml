@@ -51,6 +51,15 @@ jobs:
       - name: Build documentation site
         run: pnpm --filter vite-example build
 
+      - name: Install pinned browser test tooling in CI workspace
+        run: pnpm add -Dw playwright@1.51.1 && pnpm exec playwright install --with-deps chromium
+
+      - name: Browser component smoke at mobile and desktop widths
+        run: |
+          pnpm --filter vite-example exec vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/browser-smoke.mjs
+
       - name: Build Next.js example
         run: pnpm --filter nextjs-example build
 

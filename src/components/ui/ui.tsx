@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { useControllableState } from '../../utils/useControllableState';
 
+import { useReducedMotion } from '../../utils/motion';
 import { visual, field, surface } from '../../utils/visual';
 const tokens = {
   glass: visual.surface, glassStrong: visual.raised, border: visual.border,
@@ -361,6 +362,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     { checked, defaultChecked, onCheckedChange, style, disabled, onClick, ...props },
     ref,
   ) => {
+    const reducedMotion = useReducedMotion();
     const [isChecked, setChecked] = useControllableState<boolean>({
       value: checked,
       defaultValue: defaultChecked ?? false,
@@ -397,6 +399,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             borderRadius: 999,
             border: `1px solid ${tokens.border}`,
             background: isChecked ? tokens.accent : '#777d87',
+            transition: reducedMotion ? 'none' : 'background-color 160ms ease',
             boxSizing: 'border-box',
             opacity: disabled ? 0.5 : 1,
             padding: 2,
@@ -413,6 +416,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             borderRadius: '50%',
             background: '#fff',
             transform: `translateX(${isChecked ? '16px' : '0'})`,
+            transition: reducedMotion ? 'none' : 'transform 160ms cubic-bezier(.2,.8,.2,1)',
           }}
         />
       </button>
@@ -534,6 +538,7 @@ export const RadioItem = React.forwardRef<HTMLInputElement, RadioItemProps>(
 RadioItem.displayName = 'RadioItem';
 
 type TabsContextValue = {
+  id: string;
   value: string;
   setValue: (value: string) => void;
 };
@@ -556,6 +561,7 @@ export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ value, defaultValue, onValueChange, style, ...props }, ref) => {
+    const id = React.useId();
     const [currentValue, setCurrentValue] = useControllableState<string>({
       value,
       defaultValue: defaultValue ?? '',
@@ -564,10 +570,10 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 
     const contextValue = React.useMemo(
       () => ({
-        value: currentValue,
+        id, value: currentValue,
         setValue: setCurrentValue,
       }),
-      [currentValue, setCurrentValue],
+      [id, currentValue, setCurrentValue],
     );
 
     return (
@@ -583,11 +589,23 @@ Tabs.displayName = 'Tabs';
 export type TabsListProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-  ({ style, ...props }, ref) => (
+  ({ style, onKeyDown, ...props }, ref) => (
     <div
       {...props}
       ref={ref}
       role="tablist"
+      onKeyDown={event => {
+        onKeyDown?.(event);
+        if (event.defaultPrevented || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)')).filter(tab => tab.closest('[role="tablist"]') === event.currentTarget);
+        const index = tabs.findIndex(tab => tab === document.activeElement);
+        if (index < 0 || !tabs.length) return;
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+        const delta = (event.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + delta + tabs.length) % tabs.length;
+        event.preventDefault();
+        tabs[next]?.focus(); tabs[next]?.click();
+      }}
       data-ui="tabs-list"
       style={mergeStyles(
         {
@@ -611,7 +629,7 @@ export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonE
 
 export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
   ({ value, style, onClick, ...props }, ref) => {
-    const { value: activeValue, setValue } = useTabsContext('TabsTrigger');
+    const { id, value: activeValue, setValue } = useTabsContext('TabsTrigger');
     const isActive = activeValue === value;
 
     const handleClick = React.useCallback<React.MouseEventHandler<HTMLButtonElement>>(
@@ -630,6 +648,9 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         ref={ref}
         type="button"
         role="tab"
+        id={props.id ?? id + '-tab-' + encodeURIComponent(value)}
+        aria-controls={id + '-panel-' + encodeURIComponent(value)}
+        tabIndex={props.tabIndex ?? (isActive || !activeValue ? 0 : -1)}
         aria-selected={isActive}
         data-ui="tabs-trigger"
         data-state={isActive ? 'active' : 'inactive'}
@@ -658,7 +679,7 @@ export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
   ({ value, style, ...props }, ref) => {
-    const { value: activeValue } = useTabsContext('TabsContent');
+    const { id, value: activeValue } = useTabsContext('TabsContent');
     const isActive = activeValue === value;
 
     return (
@@ -666,6 +687,9 @@ export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
         {...props}
         ref={ref}
         role="tabpanel"
+        id={props.id ?? id + '-panel-' + encodeURIComponent(value)}
+        aria-labelledby={id + '-tab-' + encodeURIComponent(value)}
+        tabIndex={props.tabIndex ?? 0}
         hidden={!isActive}
         data-ui="tabs-content"
         style={mergeStyles({ paddingTop: 12 }, style)}

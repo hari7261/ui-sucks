@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { useFloatingLayer } from '../../utils/useFloatingLayer';
+import { useLayerMotion } from '../../utils/motion';
 import { control, visual } from '../../utils/visual';
 
 export interface TooltipProps {
@@ -16,6 +18,10 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
   unstyled = false, delay = 300}: TooltipProps) {
   const id = React.useId();
   const [open, setOpen] = React.useState(false);
+  const button = React.useRef<HTMLButtonElement>(null);
+  const tip = React.useRef<HTMLSpanElement>(null);
+  const placement = useFloatingLayer(open && !unstyled, button, tip, false, 0);
+  useLayerMotion(open, tip, !unstyled);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const hovered = React.useRef(false);
   const focused = React.useRef(false);
@@ -47,12 +53,12 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
     <span className={className} data-ui="tooltip" style={unstyled ? undefined : { position: "relative", display: "inline-flex", alignItems: "center" }}
       onMouseEnter={() => { hovered.current = true; show(delay); }}
       onMouseLeave={() => { hovered.current = false; hideIfInactive(); }}>
-      <button type="button" className={triggerClassName} aria-describedby={id} style={unstyled ? undefined : control}
+      <button ref={button} type="button" className={triggerClassName} aria-describedby={id} style={unstyled ? undefined : control}
         onFocus={() => { focused.current = true; show(0); }}
         onBlur={() => { focused.current = false; hideIfInactive(); }}>
         {trigger}
       </button>
-      <span id={id} role="tooltip" hidden={!open} className={contentClassName} style={unstyled ? undefined : { display: open ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, zIndex: 30, width: 'max-content', maxWidth: 'min(250px, 80vw)', padding: '7px 10px', background: 'var(--ui-tooltip-bg, #292d34)', color: 'var(--ui-tooltip-text, #fff)', fontFamily: visual.font, fontSize: 12, lineHeight: 1.5, borderRadius: 4 }}>{content}</span>
+      <span ref={tip} id={id} role="tooltip" hidden={!open} className={contentClassName} style={unstyled ? undefined : { display: open ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, zIndex: 30, width: 'max-content', maxWidth: 'min(250px, 80vw)', padding: '7px 10px', background: 'var(--ui-tooltip-bg, #292d34)', color: 'var(--ui-tooltip-text, #fff)', fontFamily: visual.font, fontSize: 12, lineHeight: 1.5, borderRadius: 4, ...placement }}>{content}</span>
     </span>
   );
 }

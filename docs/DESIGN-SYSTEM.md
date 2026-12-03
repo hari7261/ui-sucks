@@ -24,4 +24,4 @@ Set custom properties on an ancestor:
 
 Use style overrides where native props are supported. Accordion, Combobox, Tooltip, Popover, DropdownMenu and Drawer support unstyled to replace their baseline using existing class props; Drawer retains essential placement geometry. Existing glass variant/tone identifiers remain for compatibility, but no longer imply transparency.
 
-Browser focus indicators remain enabled. Test custom colors for contrast and focus visibility. Collision-aware floating placement and full assistive-technology verification remain limitations.
+Browser focus indicators remain enabled. Test custom colors for contrast and focus visibility. Menus, comboboxes, popovers and tooltips use viewport-aware positioning and update on scrolling, resize and content changes. They flip above when appropriate. Fixed-position layers inside transformed or clipped ancestors may still require custom placement; nested floating layers are not yet supported. Interaction motion respects reduced-motion preferences. Full assistive-technology and cross-browser visual verification remain limitations.

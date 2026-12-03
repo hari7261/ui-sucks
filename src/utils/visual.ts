@@ -15,7 +15,7 @@ export const visual = {
 };
 export const control: React.CSSProperties = {
   boxSizing: 'border-box', fontFamily: visual.font, fontSize: 14, lineHeight: '20px',
-  minHeight: 36, padding: '7px 12px', color: visual.ink, background: visual.surface,
+  minHeight: 36, padding: '7px 12px', maxWidth: '100%', overflowWrap: 'anywhere', color: visual.ink, background: visual.surface,
   border: '1px solid ' + visual.border, borderRadius: visual.radius, fontWeight: 500, cursor: 'pointer',
 };
 export const field: React.CSSProperties = { ...control, width: '100%', fontWeight: 400, cursor: 'text' };
@@ -27,7 +27,7 @@ export const surface: React.CSSProperties = {
 export const floating: React.CSSProperties = { ...surface, boxShadow: visual.shadow, padding: 4 };
 export function optionAppearance(active = false, disabled = false): React.CSSProperties {
   return {...control, width: '100%', border: '1px solid transparent', minHeight: 34,
-    textAlign: 'left', background: active ? visual.selection : visual.surface,
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, textAlign: 'left', background: active ? visual.selection : visual.surface,
     color: active ? visual.selectedInk : visual.ink, opacity: disabled ? 0.5 : 1,
     cursor: disabled ? 'not-allowed' : 'pointer'};
 }

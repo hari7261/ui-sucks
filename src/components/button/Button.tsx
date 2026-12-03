@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useReducedMotion } from '../../utils/motion';
 
 import { useControllableState } from '../../utils/useControllableState';
 import { control, visual } from '../../utils/visual';
@@ -11,6 +12,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
     defaultPressed = false,
     onPressedChange,
     onClick,
+    onPointerDown, onPointerUp, onPointerLeave, onPointerCancel, onPointerEnter,
     variant = 'solid',
     size = 'md',
     type = 'button',
@@ -18,6 +20,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
     style,
     ...buttonProps
   } = props;
+  const reducedMotion = useReducedMotion();
+  const [down, setDown] = React.useState(false);
+  const [hover, setHover] = React.useState(false);
   const [isPressed, setPressed] = useControllableState<boolean>({
     value: pressed,
     defaultValue: defaultPressed,
@@ -49,6 +54,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
   };
   const mergedStyle = {
     ...control, ...sizeStyles[size], ...variantStyles[variant],
+    display: 'inline-flex' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 8, maxWidth: '100%',
+    filter: !disabled && hover ? 'brightness(0.94)' : undefined,
+    transform: !disabled && down && !reducedMotion ? 'scale(0.98)' : undefined,
+    transition: reducedMotion ? 'none' : 'transform 120ms ease, filter 120ms ease, background-color 150ms ease',
     ...(toggle && isPressed ? { background: visual.selection, color: visual.selectedInk, borderColor: visual.accent } : {}),
     opacity: disabled ? 0.48 : 1, cursor: disabled ? 'not-allowed' : 'pointer', ...style,
   };
@@ -63,6 +72,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
       data-variant={variant}
       data-size={size}
       onClick={handleClick}
+      onPointerDown={event => { onPointerDown?.(event); if (!event.defaultPrevented && !disabled && event.button === 0) setDown(true); }}
+      onPointerUp={event => { onPointerUp?.(event); setDown(false); }}
+      onPointerCancel={event => { onPointerCancel?.(event); setDown(false); }}
+      onPointerEnter={event => { onPointerEnter?.(event); if (event.pointerType !== 'touch') setHover(true); }}
+      onPointerLeave={event => { onPointerLeave?.(event); setHover(false); setDown(false); }}
       data-ui="button"
       style={mergedStyle}
     />
