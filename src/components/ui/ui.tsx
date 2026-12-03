@@ -2,18 +2,12 @@ import * as React from 'react';
 
 import { useControllableState } from '../../utils/useControllableState';
 
+import { visual, field, surface } from '../../utils/visual';
 const tokens = {
-  glass: 'var(--ui-glass, rgba(255, 255, 255, 0.08))',
-  glassStrong: 'var(--ui-glass-strong, rgba(255, 255, 255, 0.14))',
-  border: 'var(--ui-border, rgba(255, 255, 255, 0.18))',
-  text: 'var(--ui-text, #f6f4f0)',
-  muted: 'var(--ui-muted, rgba(246, 244, 240, 0.72))',
-  subtle: 'var(--ui-subtle, rgba(246, 244, 240, 0.52))',
-  accent: 'var(--ui-accent, #f4b860)',
-  accentStrong: 'var(--ui-accent-strong, #ffd18a)',
-  mint: 'var(--ui-mint, #7ee0d3)',
-  shadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-  radius: 'var(--ui-radius, 16px)',
+  glass: visual.surface, glassStrong: visual.raised, border: visual.border,
+  text: visual.ink, muted: visual.muted, subtle: visual.muted,
+  accent: visual.accent, accentStrong: visual.selectedInk, mint: 'var(--ui-success, #216c42)',
+  shadow: 'none', radius: visual.radius,
 };
 
 function mergeStyles(base: React.CSSProperties, style?: React.CSSProperties) {
@@ -27,7 +21,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ tone = 'glass', style, ...props }, ref) => {
+  ({ tone = 'solid', style, ...props }, ref) => {
     const toneStyles: Record<CardTone, React.CSSProperties> = {
       glass: {
         background: tokens.glass,
@@ -35,7 +29,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         boxShadow: tokens.shadow,
       },
       solid: {
-        background: 'var(--ui-solid, rgba(12, 18, 21, 0.9))',
+        background: visual.surface,
         border: `1px solid ${tokens.border}`,
         boxShadow: tokens.shadow,
       },
@@ -52,9 +46,8 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         data-ui="card"
         style={mergeStyles(
           {
-            color: tokens.text,
-            borderRadius: tokens.radius,
-            padding: 20,
+            ...surface,
+            display: 'grid', gap: 12, padding: 16,
           },
           mergeStyles(toneStyles[tone], style),
         )}
@@ -117,15 +110,15 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         color: tokens.text,
       },
       accent: {
-        background: 'rgba(244, 184, 96, 0.2)',
+        background: '#e8eefc',
         color: tokens.accentStrong,
       },
       mint: {
-        background: 'rgba(126, 224, 211, 0.2)',
+        background: '#e7f3ea',
         color: tokens.mint,
       },
       ink: {
-        background: 'rgba(255, 255, 255, 0.16)',
+        background: '#e6e7eb',
         color: tokens.text,
       },
     };
@@ -140,11 +133,13 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
-            padding: '6px 12px',
-            borderRadius: 999,
+            padding: '2px 7px',
+            borderRadius: 4,
+            fontFamily: visual.font,
             fontSize: 12,
+            lineHeight: '18px',
             fontWeight: 600,
-            letterSpacing: '0.02em',
+            letterSpacing: 'normal',
           },
           mergeStyles(toneStyles[tone], style),
         )}
@@ -245,13 +240,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       data-ui="input"
       style={mergeStyles(
         {
-          width: '100%',
-          padding: '10px 12px',
-          borderRadius: 12,
-          border: `1px solid ${tokens.border}`,
-          background: tokens.glass,
-          color: tokens.text,
-          fontSize: 14,
+          ...field,
         },
         style,
       )}
@@ -271,13 +260,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       data-ui="textarea"
       style={mergeStyles(
         {
-          width: '100%',
-          padding: '10px 12px',
-          borderRadius: 12,
-          border: `1px solid ${tokens.border}`,
-          background: tokens.glass,
-          color: tokens.text,
-          fontSize: 14,
+          ...field,
           resize: 'vertical',
           minHeight: 96,
         },
@@ -299,13 +282,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       data-ui="select"
       style={mergeStyles(
         {
-          width: '100%',
-          padding: '10px 12px',
-          borderRadius: 12,
-          border: `1px solid ${tokens.border}`,
-          background: tokens.glass,
-          color: tokens.text,
-          fontSize: 14,
+          ...field,
         },
         style,
       )}
@@ -415,12 +392,14 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         style={mergeStyles(
           {
             position: 'relative',
-            width: 46,
-            height: 26,
+            width: 40,
+            height: 24,
             borderRadius: 999,
             border: `1px solid ${tokens.border}`,
-            background: isChecked ? 'rgba(126, 224, 211, 0.4)' : tokens.glassStrong,
-            padding: 3,
+            background: isChecked ? tokens.accent : '#777d87',
+            boxSizing: 'border-box',
+            opacity: disabled ? 0.5 : 1,
+            padding: 2,
             cursor: disabled ? 'not-allowed' : 'pointer',
           },
           style,
@@ -432,9 +411,8 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             width: 18,
             height: 18,
             borderRadius: '50%',
-            background: tokens.text,
-            transform: `translateX(${isChecked ? '20px' : '0'})`,
-            transition: 'transform 0.2s ease',
+            background: '#fff',
+            transform: `translateX(${isChecked ? '16px' : '0'})`,
           }}
         />
       </button>
@@ -614,11 +592,10 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       style={mergeStyles(
         {
           display: 'flex',
-          gap: 8,
-          padding: 6,
-          borderRadius: 999,
-          background: tokens.glassStrong,
-          border: `1px solid ${tokens.border}`,
+          gap: 4,
+          padding: 0,
+          flexWrap: 'wrap',
+          borderBottom: `1px solid ${tokens.border}`,
         },
         style,
       )}
@@ -659,11 +636,9 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         onClick={handleClick}
         style={mergeStyles(
           {
-            padding: '8px 14px',
-            borderRadius: 999,
-            border: 'none',
-            background: isActive ? tokens.glass : 'transparent',
-            color: isActive ? tokens.text : tokens.muted,
+            padding: '9px 12px', borderRadius: 0, border: 'none',
+            borderBottom: '2px solid ' + (isActive ? tokens.accent : 'transparent'),
+            background: 'transparent', color: isActive ? tokens.accent : tokens.muted, fontFamily: visual.font,
             cursor: 'pointer',
             fontSize: 13,
             fontWeight: 600,
@@ -716,13 +691,10 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         color: tokens.text,
       },
       warning: {
-        background: 'rgba(244, 184, 96, 0.16)',
-        border: '1px solid rgba(244, 184, 96, 0.28)',
-        color: tokens.accentStrong,
+        background: '#fff4db', border: '1px solid #d8ad54', color: '#6d4800',
       },
       success: {
-        background: 'rgba(126, 224, 211, 0.18)',
-        border: '1px solid rgba(126, 224, 211, 0.3)',
+        background: '#e7f3ea', border: '1px solid #a6c9af',
         color: tokens.mint,
       },
     };
@@ -737,8 +709,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
           {
             display: 'grid',
             gap: 6,
-            padding: 14,
-            borderRadius: 14,
+            padding: '10px 12px', borderRadius: tokens.radius, fontFamily: visual.font,
             fontSize: 14,
           },
           mergeStyles(toneStyles[tone], style),
@@ -786,7 +757,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             position: 'absolute',
             inset: 0,
             width: `${percent}%`,
-            background: tokens.mint,
+            background: tokens.accent,
           }}
         />
       </div>
@@ -807,8 +778,7 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
       style={mergeStyles(
         {
           height: 14,
-          borderRadius: 8,
-          background: tokens.glassStrong,
+          borderRadius: 3, background: tokens.glassStrong,
         },
         style,
       )}
@@ -934,11 +904,11 @@ export const PaginationLink = React.forwardRef<HTMLButtonElement, PaginationLink
       aria-current={active ? 'page' : undefined}
       style={mergeStyles(
         {
-          padding: '6px 12px',
-          borderRadius: 999,
+          padding: '6px 10px', minWidth: 34, borderRadius: tokens.radius,
           border: `1px solid ${tokens.border}`,
-          background: active ? tokens.glass : 'transparent',
-          color: active ? tokens.text : tokens.subtle,
+          background: active ? visual.selection : visual.surface,
+          color: active ? visual.selectedInk : tokens.subtle,
+          borderColor: active ? tokens.accent : tokens.border,
           cursor: 'pointer',
         },
         style,

@@ -18,14 +18,14 @@ export const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogDe
           style
             ? {
                 margin: '8px 0 0',
-                lineHeight: 1.5,
-                color: 'var(--ui-muted, rgba(246, 244, 240, 0.72))',
+                lineHeight: 1.5, fontSize: 14,
+                color: 'var(--ui-muted, #5c6169)',
                 ...style,
               }
             : {
                 margin: '8px 0 0',
-                lineHeight: 1.5,
-                color: 'var(--ui-muted, rgba(246, 244, 240, 0.72))',
+                lineHeight: 1.5, fontSize: 14,
+                color: 'var(--ui-muted, #5c6169)',
               }
         }
       >

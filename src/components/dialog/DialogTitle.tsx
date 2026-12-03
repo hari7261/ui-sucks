@@ -16,8 +16,8 @@ export const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps
         ref={forwardedRef}
         style={
           style
-            ? { margin: 0, fontSize: 20, lineHeight: 1.2, ...style }
-            : { margin: 0, fontSize: 20, lineHeight: 1.2 }
+            ? { margin: 0, fontSize: 18, lineHeight: 1.35, fontWeight: 600, ...style }
+            : { margin: 0, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }
         }
       >
         {children}
