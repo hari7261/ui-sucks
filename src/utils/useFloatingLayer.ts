@@ -15,7 +15,7 @@ export function placeLayer(anchor: Bounds, viewport: Bounds, width: number, heig
 }
 
 /** Position in viewport coordinates, updating on resize, scrolling and content size changes. */
-export function useFloatingLayer(open: boolean, anchor: React.RefObject<HTMLElement | null>, layer: React.RefObject<HTMLElement | null>, matchWidth = false) {
+export function useFloatingLayer(open: boolean, anchor: React.RefObject<HTMLElement | null>, layer: React.RefObject<HTMLElement | null>, matchWidth = false, gap = 6) {
   const [style, setStyle] = React.useState<React.CSSProperties>({});
   React.useEffect(() => {
     if (!open || !anchor.current || !layer.current) return;
@@ -29,7 +29,7 @@ export function useFloatingLayer(open: boolean, anchor: React.RefObject<HTMLElem
       const width = v?.width ?? window.innerWidth, height = v?.height ?? window.innerHeight;
       const p = placeLayer(rect, { left, top, width, height, right: left + width, bottom: top + height },
         matchWidth ? rect.width : l.getBoundingClientRect().width,
-        l.scrollHeight + Math.max(0, l.offsetHeight - l.clientHeight));
+        l.scrollHeight + Math.max(0, l.offsetHeight - l.clientHeight), gap);
       const next: React.CSSProperties = { position: 'fixed', left: p.left, top: p.top, bottom: 'auto', right: 'auto',
         maxHeight: p.maxHeight, maxWidth: p.maxWidth, minWidth: 0,
         ...(matchWidth ? { width: Math.min(rect.width, p.maxWidth) } : {}),
@@ -49,6 +49,6 @@ export function useFloatingLayer(open: boolean, anchor: React.RefObject<HTMLElem
       window.removeEventListener('resize', schedule); window.removeEventListener('scroll', schedule, true);
       window.visualViewport?.removeEventListener('resize', schedule); window.visualViewport?.removeEventListener('scroll', schedule);
     };
-  }, [open, anchor, layer, matchWidth]);
+  }, [open, anchor, layer, matchWidth, gap]);
   return style;
 }

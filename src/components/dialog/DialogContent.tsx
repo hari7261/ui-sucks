@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useLayerMotion } from '../../utils/motion';
 
 import { composeRefs } from '../../utils/composeRefs';
 import { getFirstFocusableElement, getFocusableElements } from '../../utils/focus';
@@ -38,6 +39,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
     hasDescription,
   } = useDialogContext('DialogContent');
   const localRef = React.useRef<HTMLDivElement | null>(null);
+  useLayerMotion(open, localRef);
 
   React.useEffect(() => {
     if (!open || typeof document === 'undefined') {
@@ -192,6 +194,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
   if (portalled) {
     return (
       <DialogPortal container={container} forceMount={forceMount}>
+        {open && modal && <div aria-hidden="true" data-ui="dialog-backdrop" style={{ position: 'fixed', inset: 0, zIndex: 99, background: 'var(--ui-backdrop, rgba(20, 24, 32, .42))' }} />}
         {content}
       </DialogPortal>
     );
