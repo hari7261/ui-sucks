@@ -203,7 +203,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
   if (portalled) {
     return (
       <DialogPortal container={container} forceMount={forceMount}>
-        {open && modal && <div aria-hidden="true" data-ui="dialog-backdrop" style={{ position: 'fixed', inset: 0, zIndex: 99, background: 'var(--ui-backdrop, rgba(20, 24, 32, .42))' }} />}
+        {open && modal && <div aria-hidden="true" data-ui="dialog-backdrop" style={{ position: 'fixed', inset: 0, zIndex: 99, background: 'var(--ui-backdrop, rgba(0, 0, 0, .42))' }} />}
         {content}
       </DialogPortal>
     );

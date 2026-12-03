@@ -1,7 +1,9 @@
 import * as React from 'react';
 import * as UI from 'ui-sucks';
+import { collection } from './collection';
 
-type Entry = {
+export type Entry = {
+  family?: string;
   id: string;
   name: string;
   group: string;
@@ -38,6 +40,7 @@ function PaginationDemo() {
   return <><UI.Pagination>{[1,2,3].map(n=><UI.PaginationItem key={n}><UI.PaginationLink active={page===n} onClick={()=>setPage(n)} aria-label={'Page '+n}>{n}</UI.PaginationLink></UI.PaginationItem>)}</UI.Pagination><output>Current page: {page}</output></>;
 }
 export const catalog: Entry[] = [
+  ...collection,
   {id:'button',name:'Button',group:'Actions',since:'0.1.0',description:'A native button with optional pressed state and visual variants.',imports:'Button',code:'<Button toggle defaultPressed={false}>Pin item</Button>',api:[['toggle','boolean','Enable toggle semantics'],['pressed / defaultPressed','boolean','Controlled or initial state'],['onPressedChange','(pressed: boolean) => void','Receive toggle updates'],['variant','solid | ghost | glass','Visual treatment'],['size','sm | md | lg','Control size']],behavior:'Enter and Space activate the native button. Toggle mode exposes aria-pressed.',preview:()=> <><div className="demo-inline"><UI.Button>Save changes</UI.Button><UI.Button variant="glass">Cancel</UI.Button><UI.Button variant="ghost">Details</UI.Button></div><div className="demo-inline"><UI.Button size="sm">Small</UI.Button><UI.Button size="lg">Large</UI.Button><UI.Button disabled>Disabled</UI.Button><UI.Button toggle>Pin item</UI.Button></div></>},
   {id:'dropdown-menu',name:'Dropdown Menu',group:'Actions',since:'0.3.0',description:'A compact list of actions, with disabled items and keyboard navigation.',imports:'DropdownMenu',code:"<DropdownMenu trigger=\"Actions\" items={[{ value: 'edit', label: 'Edit' }]} onSelect={console.log} />",api:[['trigger','ReactNode','Button content'],['items','DropdownMenuItem[]','Unique value, label and optional disabled'],['onSelect','(value: string) => void','Selected action'],['open / defaultOpen','boolean','Controlled or initial visibility'],['onOpenChange','(open: boolean) => void','Visibility updates']],behavior:'Arrow keys, Home/End, single-character search, Escape and native activation. Single-level menus only.',preview:MenuDemo},
   {id:'input',name:'Input',group:'Forms',since:'0.2.0',description:'A styled native input that accepts standard HTML input props.',imports:'Input',code:'<Input aria-label="Email" type="email" placeholder="name@example.com" />',api:[['type','HTML input type','Input semantics'],['value / defaultValue','native input value','Current or initial value'],['onChange','ChangeEventHandler','Native input updates'],['disabled / required','boolean','Native validation and availability']],behavior:'Supply a visible label or accessible name. Native keyboard and form behavior apply.',preview:()=> <div><label htmlFor="demo-email">Email</label><UI.Input id="demo-email" type="email" placeholder="name@example.com"/></div>},

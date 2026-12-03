@@ -112,3 +112,5 @@ export type { DropdownMenuItem, DropdownMenuProps } from './components/dropdown-
 
 export { Drawer } from './components/drawer';
 export type { DrawerProps } from './components/drawer';
+
+export * from './components/collection';

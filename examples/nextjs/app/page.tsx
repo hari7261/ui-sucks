@@ -5,6 +5,8 @@ import { PrimitiveShowcase } from '../../shared/PrimitiveShowcase';
 
 import {
   Button,
+  SettingsPanel,
+  Checklist,
   Dialog,
   DialogClose,
   DialogContent,
@@ -34,7 +36,7 @@ function Demo() {
           padding: 32,
           borderRadius: 28,
           backgroundColor: 'rgba(255, 255, 255, 0.88)',
-          boxShadow: '0 28px 80px rgba(22, 33, 39, 0.14)',
+          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.06)',
         }}
       >
         <p
@@ -43,7 +45,7 @@ function Demo() {
             textTransform: 'uppercase',
             letterSpacing: '0.24em',
             fontSize: 12,
-            color: '#126270',
+            color: '#191919',
           }}
         >
           ui-sucks
@@ -55,18 +57,17 @@ function Demo() {
             lineHeight: 1,
           }}
         >
-          Production-grade, style-agnostic React UI primitives.
+          Thoughtful components. Familiar behavior.
         </h1>
         <p
           style={{
             margin: 0,
             maxWidth: 600,
             lineHeight: 1.7,
-            color: '#3d5059',
+            color: '#666666',
           }}
         >
-          This example intentionally styles the library from the outside. The exported components
-          only provide state, accessibility, and composition.
+          A monochrome starting point for your next interface, with reusable primitives and composed patterns.
         </p>
 
         <div
@@ -97,7 +98,7 @@ function Demo() {
             <DialogTrigger style={primaryButtonStyle}>Open dialog</DialogTrigger>
             <DialogContent aria-label="Release dialog" portalled style={dialogStyle}>
               <DialogTitle style={{ margin: 0, fontSize: 24 }}>Release checklist</DialogTitle>
-              <DialogDescription style={{ margin: '12px 0 0', color: '#3d5059' }}>
+              <DialogDescription style={{ margin: '12px 0 0', color: '#666666' }}>
                 Keep the surface area small, the types strict, and the markup accessible.
               </DialogDescription>
               <div
@@ -116,6 +117,10 @@ function Demo() {
         </div>
       </section>
 
+      <section aria-label="Collection examples" style={{maxWidth:760,margin:'32px auto',display:'grid',gap:24}}>
+        <SettingsPanel title="Workspace preferences" settings={[{id:'digest',label:'Weekly digest',description:'A useful summary of your workspace.'}]} />
+        <Checklist title="Getting started" items={[{id:'profile',label:'Complete your profile'},{id:'team',label:'Invite your team'}]} />
+      </section>
       <PrimitiveShowcase />
 
       <ToastViewport
@@ -144,7 +149,7 @@ const primaryButtonStyle: React.CSSProperties = {
   border: 'none',
   borderRadius: 999,
   padding: '12px 18px',
-  backgroundColor: '#126270',
+  backgroundColor: '#191919',
   color: '#fff',
   fontWeight: 700,
   cursor: 'pointer',
@@ -152,8 +157,8 @@ const primaryButtonStyle: React.CSSProperties = {
 
 const secondaryButtonStyle: React.CSSProperties = {
   ...primaryButtonStyle,
-  backgroundColor: '#d9e6e8',
-  color: '#152127',
+  backgroundColor: '#eeeeee',
+  color: '#191919',
 };
 
 const dialogStyle: React.CSSProperties = {
@@ -164,7 +169,7 @@ const dialogStyle: React.CSSProperties = {
   padding: 24,
   borderRadius: 20,
   backgroundColor: '#fff',
-  boxShadow: '0 30px 80px rgba(18, 31, 36, 0.22)',
+  boxShadow: '0 30px 80px rgba(0, 0, 0, 0.12)',
 };
 
 const toastStyle: React.CSSProperties = {
@@ -172,6 +177,6 @@ const toastStyle: React.CSSProperties = {
   gap: 6,
   padding: 16,
   borderRadius: 16,
-  backgroundColor: '#152127',
+  backgroundColor: '#191919',
   color: '#fff',
 };

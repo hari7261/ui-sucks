@@ -7,7 +7,7 @@ import { visual, field, surface } from '../../utils/visual';
 const tokens = {
   glass: visual.surface, glassStrong: visual.raised, border: visual.border,
   text: visual.ink, muted: visual.muted, subtle: visual.muted,
-  accent: visual.accent, accentStrong: visual.selectedInk, mint: 'var(--ui-success, #216c42)',
+  accent: visual.accent, accentStrong: visual.selectedInk, mint: 'var(--ui-success, #555555)',
   shadow: 'none', radius: visual.radius,
 };
 
@@ -111,15 +111,15 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         color: tokens.text,
       },
       accent: {
-        background: '#e8eefc',
+        background: '#eeeeee',
         color: tokens.accentStrong,
       },
       mint: {
-        background: '#e7f3ea',
+        background: '#eeeeee',
         color: tokens.mint,
       },
       ink: {
-        background: '#e6e7eb',
+        background: '#eeeeee',
         color: tokens.text,
       },
     };
@@ -398,7 +398,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             height: 24,
             borderRadius: 999,
             border: `1px solid ${tokens.border}`,
-            background: isChecked ? tokens.accent : '#777d87',
+            background: isChecked ? tokens.accent : '#555555',
             transition: reducedMotion ? 'none' : 'background-color 160ms ease',
             boxSizing: 'border-box',
             opacity: disabled ? 0.5 : 1,
@@ -716,10 +716,10 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         color: tokens.text,
       },
       warning: {
-        background: '#fff4db', border: '1px solid #d8ad54', color: '#6d4800',
+        background: '#f5f5f5', border: '1px solid #999999', color: '#333333',
       },
       success: {
-        background: '#e7f3ea', border: '1px solid #a6c9af',
+        background: '#eeeeee', border: '1px solid #555555',
         color: tokens.mint,
       },
     };

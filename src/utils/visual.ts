@@ -1,16 +1,16 @@
 import type * as React from 'react';
 export const visual = {
-  ink: 'var(--ui-text, #202124)',
-  muted: 'var(--ui-muted, #5c6169)',
-  border: 'var(--ui-border, #c9ccd1)',
+  ink: 'var(--ui-text, #171717)',
+  muted: 'var(--ui-muted, #666666)',
+  border: 'var(--ui-border, #dddddd)',
   surface: 'var(--ui-surface, var(--ui-solid, #ffffff))',
-  raised: 'var(--ui-subtle-surface, var(--ui-glass-strong, #f1f2f4))',
-  accent: 'var(--ui-accent, #294fbd)',
+  raised: 'var(--ui-subtle-surface, var(--ui-glass-strong, #f5f5f5))',
+  accent: 'var(--ui-accent, #171717)',
   onAccent: 'var(--ui-on-accent, #ffffff)',
-  selection: 'var(--ui-selection, #e8eefc)',
-  selectedInk: 'var(--ui-selected-text, #2348a9)',
-  radius: 'var(--ui-radius, 6px)',
-  shadow: 'var(--ui-shadow, 0 3px 12px rgba(22, 28, 40, 0.12))',
+  selection: 'var(--ui-selection, #f0f0f0)',
+  selectedInk: 'var(--ui-selected-text, #171717)',
+  radius: 'var(--ui-radius, 8px)',
+  shadow: 'var(--ui-shadow, 0 3px 12px rgba(0, 0, 0, 0.08))',
   font: 'var(--ui-font, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif)',
 };
 export const control: React.CSSProperties = {

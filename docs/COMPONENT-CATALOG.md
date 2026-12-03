@@ -15,3 +15,7 @@ Accordion: unstyled, controlled/uncontrolled, single or multiple expansion, keyb
 Additional proposed primitives: Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [Primitives API](./PRIMITIVES.md).
 
 Remaining candidates: Command Palette, Table, Bento Grid, Navbar, Icon Button. These are not promised as released APIs.
+
+## Next-release collection
+
+The source preview adds 50 exported components in seven categories, bringing the documentation to 76 families across ten categories. See [the complete collection inventory and contracts](./COLLECTION.md). Import `ui-sucks/styles.css` for the new components.

@@ -72,14 +72,22 @@
       "types": "./dist/drawer.d.ts",
       "import": "./dist/drawer.js",
       "require": "./dist/drawer.cjs"
-    }
+    },
+    "./collection": {
+      "types": "./dist/collection.d.ts",
+      "import": "./dist/collection.js",
+      "require": "./dist/collection.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -194,6 +202,16 @@
       "name": "drawer",
       "path": "dist/drawer.js",
       "limit": "10 KB"
+    },
+    {
+      "name": "collection",
+      "path": "dist/collection.js",
+      "limit": "15 KB"
+    },
+    {
+      "name": "collection styles",
+      "path": "dist/styles.css",
+      "limit": "8 KB"
     }
   ]
 }
