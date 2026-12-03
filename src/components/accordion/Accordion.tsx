@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { control, visual } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 
 export interface AccordionItem {
@@ -11,6 +12,8 @@ export interface AccordionItem {
 }
 
 export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'onChange'> {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   items: readonly AccordionItem[];
   value?: string[];
   defaultValue?: string[];
@@ -22,10 +25,10 @@ export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement
   panelClassName?: string;
 }
 
-/** Unstyled accordion with native buttons, stable IDs and optional arrow navigation. */
+/** Accordion with native buttons, stable IDs and optional arrow navigation. */
 export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
   ({ items, value, defaultValue = [], onValueChange, multiple = false, collapsible = true,
-    headingLevel = 3, triggerClassName, panelClassName, ...props }, ref) => {
+    headingLevel = 3, triggerClassName, panelClassName, unstyled = false, style, ...props }, ref) => {
     const id = React.useId();
     const buttons = React.useRef(new Map<string, HTMLButtonElement>());
     const [selected, setSelected] = useControllableState<string[]>({
@@ -59,7 +62,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     }
 
     return (
-      <div {...props} ref={ref} data-ui="accordion">
+      <div {...props} ref={ref} data-ui="accordion" style={unstyled ? style : { fontFamily: visual.font, color: visual.ink, borderTop: "1px solid " + visual.border, ...style }}>
         {items.map((item) => {
           const open = expanded.includes(item.value);
           const key = encodeURIComponent(item.value);
@@ -67,8 +70,8 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
           const panelId = id + '-panel-' + key;
           const locked = open && !collapsible && expanded.length === 1;
           return (
-            <div key={item.value} data-state={open ? 'open' : 'closed'}>
-              <Heading>
+            <div key={item.value} data-state={open ? 'open' : 'closed'} style={unstyled ? undefined : { borderBottom: '1px solid ' + visual.border }}>
+              <Heading style={unstyled ? undefined : { margin: 0 }}>
                 <button
                   ref={(node) => {
                     if (node) buttons.current.set(item.value, node);
@@ -77,6 +80,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
                   type="button"
                   id={triggerId}
                   className={triggerClassName}
+                  style={unstyled ? undefined : { ...control, width: '100%', border: 0, borderRadius: 0, background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', gap: 12, padding: '12px 0', opacity: item.disabled ? 0.5 : 1 }}
                   disabled={item.disabled}
                   aria-disabled={locked || undefined}
                   aria-expanded={open}
@@ -85,6 +89,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
                   onKeyDown={(event) => navigate(event, item.value)}
                 >
                   {item.title}
+                  {!unstyled && <span aria-hidden="true" style={{ color: visual.muted, fontSize: 19, lineHeight: 1 }}>{open ? '−' : '+'}</span>}
                 </button>
               </Heading>
               <div
@@ -93,6 +98,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
                 aria-labelledby={triggerId}
                 hidden={!open}
                 className={panelClassName}
+                style={unstyled ? undefined : { padding: '0 0 14px', fontSize: 14, lineHeight: 1.65, color: visual.muted }}
               >
                 {item.content}
               </div>

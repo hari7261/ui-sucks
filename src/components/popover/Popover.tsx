@@ -1,10 +1,13 @@
 'use client';
 import * as React from 'react';
+import { control, floating } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 import { useOutsideDismiss } from '../../utils/useOutsideDismiss';
 import { getFirstFocusableElement } from '../../utils/focus';
 
 export interface PopoverProps {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   trigger: React.ReactNode;
   label: string;
   children: React.ReactNode;
@@ -16,7 +19,7 @@ export interface PopoverProps {
   contentClassName?: string;
 }
 export function Popover({trigger, label, children, open, defaultOpen = false, onOpenChange,
-  className, triggerClassName, contentClassName}: PopoverProps) {
+  className, triggerClassName, contentClassName, unstyled = false}: PopoverProps) {
   const id = React.useId();
   const root = React.useRef<HTMLDivElement>(null);
   const button = React.useRef<HTMLButtonElement>(null);
@@ -40,13 +43,13 @@ export function Popover({trigger, label, children, open, defaultOpen = false, on
     return () => document.removeEventListener('keydown', handleEscape);
   }, [shown, closeAndRestore]);
   return (
-    <div ref={root} className={className} data-ui="popover">
-      <button ref={button} type="button" className={triggerClassName} aria-haspopup="dialog"
+    <div ref={root} className={className} data-ui="popover" style={unstyled ? undefined : { position: "relative", width: "fit-content", maxWidth: "100%" }}>
+      <button ref={button} type="button" className={triggerClassName} style={unstyled ? undefined : control} aria-haspopup="dialog"
         aria-expanded={shown} aria-controls={id} onClick={() => setShown(!shown)}>
         {trigger}
       </button>
       <div id={id} ref={panel} role="dialog" aria-label={label} tabIndex={-1} hidden={!shown}
-        className={contentClassName}>
+        className={contentClassName} style={unstyled ? undefined : { ...floating, display: shown ? 'block' : 'none', position: 'absolute', zIndex: 30, top: 'calc(100% + 5px)', left: 0, width: 'max-content', minWidth: 180, maxWidth: 'min(320px, 80vw)', padding: 14 }}>
         {children}
       </div>
     </div>

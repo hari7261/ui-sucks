@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { useControllableState } from '../../utils/useControllableState';
+import { control, visual } from '../../utils/visual';
 import type { ButtonProps } from './button.types';
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, forwardedRef) => {
@@ -37,35 +38,20 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
   );
 
   const sizeStyles: Record<NonNullable<ButtonProps['size']>, React.CSSProperties> = {
-    sm: { padding: '6px 12px', fontSize: 12 },
-    md: { padding: '10px 16px', fontSize: 14 },
-    lg: { padding: '12px 20px', fontSize: 16 },
+    sm: { minHeight: 30, padding: '4px 10px', fontSize: 12 },
+    md: { minHeight: 36, padding: '7px 12px', fontSize: 14 },
+    lg: { minHeight: 44, padding: '10px 16px', fontSize: 15 },
   };
-
   const variantStyles: Record<NonNullable<ButtonProps['variant']>, React.CSSProperties> = {
-    solid: {
-      background: 'var(--ui-accent, #f4b860)',
-      color: '#1b1409',
-      border: '1px solid rgba(255, 255, 255, 0.2)',
-      boxShadow: '0 12px 30px rgba(244, 184, 96, 0.3)',
-    },
-    ghost: {
-      background: 'transparent',
-      color: 'var(--ui-text, #f6f4f0)',
-      border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-    },
-    glass: {
-      background: 'var(--ui-glass, rgba(255, 255, 255, 0.08))',
-      color: 'var(--ui-text, #f6f4f0)',
-      border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-      boxShadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-    },
+    solid: { background: visual.accent, color: visual.onAccent, borderColor: visual.accent },
+    ghost: { background: 'transparent', color: visual.ink, borderColor: 'transparent' },
+    glass: { background: visual.surface, color: visual.ink, borderColor: visual.border },
   };
-
-  const mergedStyle = style
-    ? { ...sizeStyles[size], ...variantStyles[variant], ...style }
-    : { ...sizeStyles[size], ...variantStyles[variant] };
-
+  const mergedStyle = {
+    ...control, ...sizeStyles[size], ...variantStyles[variant],
+    ...(toggle && isPressed ? { background: visual.selection, color: visual.selectedInk, borderColor: visual.accent } : {}),
+    opacity: disabled ? 0.48 : 1, cursor: disabled ? 'not-allowed' : 'pointer', ...style,
+  };
   return (
     <button
       {...buttonProps}
@@ -77,13 +63,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, f
       data-variant={variant}
       data-size={size}
       onClick={handleClick}
-      style={{
-        borderRadius: 999,
-        fontWeight: 600,
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-        ...mergedStyle,
-      }}
+      data-ui="button"
+      style={mergedStyle}
     />
   );
 });

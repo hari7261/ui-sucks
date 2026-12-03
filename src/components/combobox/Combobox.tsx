@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { field, floating, optionAppearance, visual } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 import { useOutsideDismiss } from '../../utils/useOutsideDismiss';
 
@@ -9,6 +10,8 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 export interface ComboboxProps {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   label: string;
   options: readonly ComboboxOption[];
   value?: string;
@@ -25,7 +28,7 @@ export interface ComboboxProps {
 }
 export function Combobox({label, options, value, defaultValue = '', onValueChange, disabled,
   name, placeholder, className, inputClassName, listClassName, optionClassName,
-  emptyMessage = 'No matching options'}: ComboboxProps) {
+  unstyled = false, emptyMessage = 'No matching options'}: ComboboxProps) {
   const id = React.useId();
   const root = React.useRef<HTMLDivElement>(null);
   const input = React.useRef<HTMLInputElement>(null);
@@ -63,10 +66,11 @@ export function Combobox({label, options, value, defaultValue = '', onValueChang
   }
   const optionId = (key: string) => id + '-option-' + encodeURIComponent(key);
   return (
-    <div ref={root} className={className} data-ui="combobox">
-      <label htmlFor={id}>{label}</label>
+    <div ref={root} className={className} data-ui="combobox" style={unstyled ? undefined : { position: "relative", display: "grid", gap: 6, fontFamily: visual.font, fontSize: 13, color: visual.ink }}>
+      <label htmlFor={id} style={unstyled ? undefined : { fontWeight: 600 }}>{label}</label>
       <input
         ref={input} id={id} className={inputClassName} disabled={disabled}
+        style={unstyled ? undefined : { ...field, opacity: disabled ? 0.5 : 1, borderColor: shown ? visual.accent : visual.border }}
         placeholder={placeholder} autoComplete="off" role="combobox"
         aria-autocomplete="list" aria-expanded={shown} aria-controls={id + '-list'}
         aria-activedescendant={shown && activeOption ? optionId(activeOption.value) : undefined}
@@ -76,19 +80,19 @@ export function Combobox({label, options, value, defaultValue = '', onValueChang
         onKeyDown={navigate}
       />
       {name && <input type="hidden" name={name} value={selected} disabled={disabled} />}
-      <div id={id + '-list'} role="listbox" aria-label={label} hidden={!shown} className={listClassName}>
+      <div id={id + '-list'} role="listbox" aria-label={label} hidden={!shown} className={listClassName} style={unstyled ? undefined : { ...floating, display: shown ? 'grid' : 'none', gap: 2, maxHeight: 240, overflowY: 'auto', position: 'absolute', zIndex: 20, top: '100%', width: '100%' }}>
         {matches.map(option => (
           <div key={option.value} id={optionId(option.value)} role="option" tabIndex={-1}
             aria-selected={selected === option.value} aria-disabled={option.disabled || undefined}
-            className={optionClassName} data-active={activeOption?.value === option.value ? '' : undefined}
+            className={optionClassName} style={unstyled ? undefined : optionAppearance(activeOption?.value === option.value || selected === option.value, option.disabled)} data-active={activeOption?.value === option.value ? '' : undefined}
             onMouseDown={event => event.preventDefault()}
             onClick={() => choose(option)}
             onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(option); } }}>
-            {option.label}
+            {option.label}{!unstyled && selected === option.value && <span aria-hidden="true" style={{ float: 'right' }}>✓</span>}
           </div>
         ))}
       </div>
-      {shown && matches.length === 0 && <div role="status">{emptyMessage}</div>}
+      {shown && matches.length === 0 && <div role="status" style={unstyled ? undefined : { ...floating, padding: 10 }}>{emptyMessage}</div>}
     </div>
   );
 }

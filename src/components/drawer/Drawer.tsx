@@ -1,8 +1,11 @@
 'use client';
 import * as React from 'react';
+import { control, surface, visual } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 
 export interface DrawerProps {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   trigger: React.ReactNode;
   title: string;
   children: React.ReactNode;
@@ -16,7 +19,7 @@ export interface DrawerProps {
   closeClassName?: string;
 }
 export function Drawer({trigger, title, children, open, defaultOpen = false, onOpenChange,
-  side = 'right', closeLabel = 'Close', triggerClassName, className, closeClassName}: DrawerProps) {
+  side = 'right', closeLabel = 'Close', triggerClassName, className, closeClassName, unstyled = false}: DrawerProps) {
   const id = React.useId();
   const dialog = React.useRef<HTMLDialogElement>(null);
   const button = React.useRef<HTMLButtonElement>(null);
@@ -33,14 +36,16 @@ export function Drawer({trigger, title, children, open, defaultOpen = false, onO
     : { left: 0, right: 0, [side]: 0, margin: 0, width: '100%', maxWidth: '100%', maxHeight: '80vh' };
   return (
     <>
-      <button type="button" ref={button} className={triggerClassName} aria-haspopup="dialog"
+      <button type="button" ref={button} className={triggerClassName} style={unstyled ? undefined : control} aria-haspopup="dialog"
         aria-expanded={shown} aria-controls={id} onClick={() => setShown(true)}>{trigger}</button>
       <dialog ref={dialog} id={id} aria-labelledby={id + '-title'} className={className}
-        data-ui="drawer" data-side={side} style={{...placement, boxSizing: 'border-box', overflow: 'auto'}}
+        data-ui="drawer" data-side={side} style={{...(unstyled ? {} : { ...surface, borderRadius: 0, padding: 24, boxShadow: visual.shadow }), ...placement, boxSizing: 'border-box', overflow: 'auto'}}
         onCancel={event => { event.preventDefault(); setShown(false); }}
         onClose={() => { if (dialog.current && !dialog.current.open && shown) setShown(false); }}>
-        <h2 id={id + '-title'}>{title}</h2>
-        <button type="button" className={closeClassName} onClick={() => setShown(false)}>{closeLabel}</button>
+        <div style={unstyled ? undefined : { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingBottom: 16, marginBottom: 20, borderBottom: '1px solid ' + visual.border }}>
+          <h2 id={id + '-title'} style={unstyled ? undefined : { margin: 0, fontSize: 18, fontWeight: 600 }}>{title}</h2>
+          <button type="button" className={closeClassName} style={unstyled ? undefined : control} onClick={() => setShown(false)}>{closeLabel}</button>
+        </div>
         {children}
       </dialog>
     </>

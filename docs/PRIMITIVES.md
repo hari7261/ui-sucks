@@ -1,6 +1,6 @@
 # v0.3.0 primitives (proposed)
 
-The components use native controls and semantic markup. New primitives do not impose colors, gradients, shadows or animations. Use the class names to supply your design system. Existing exports retain their APIs; Progress and Skeleton now use solid color tokens.
+The components use native controls and semantic markup. New primitives use a restrained semantic token baseline without gradients or translucent surfaces. Pass unstyled to replace the baseline with your own classes. See DESIGN-SYSTEM.md. Existing exports retain their APIs; Progress and Skeleton now use solid color tokens.
 
 ## Combobox
 
@@ -28,7 +28,7 @@ The trigger renders a native button. Pass text or non-interactive markup only. H
 </Popover>
 ```
 
-Non-modal dialog with focus entry, Escape and outside dismissal. Use open/defaultOpen/onOpenChange to manage state and triggerClassName/contentClassName for layout. Positioning is left to CSS; collision-aware placement and nested portalled layers are not provided.
+Non-modal dialog with focus entry, Escape and outside dismissal. Use open/defaultOpen/onOpenChange to manage state and triggerClassName/contentClassName for layout. Default placement is below the trigger; collision-aware placement and nested portalled layers are not provided.
 
 ## DropdownMenu
 

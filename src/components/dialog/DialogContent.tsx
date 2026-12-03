@@ -4,6 +4,7 @@ import { composeRefs } from '../../utils/composeRefs';
 import { getFirstFocusableElement, getFocusableElements } from '../../utils/focus';
 import { useDialogContext } from './dialog.context';
 import { DialogPortal } from './DialogPortal';
+import { surface, visual } from '../../utils/visual';
 import type { DialogContentProps } from './dialog.types';
 
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>((props, forwardedRef) => {
@@ -181,26 +182,10 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
       aria-describedby={hasDescription ? descriptionId : undefined}
       data-state={open ? 'open' : 'closed'}
       onKeyDown={handleKeyDown}
-      style={
-        style
-          ? {
-              background: 'var(--ui-glass-strong, rgba(255, 255, 255, 0.14))',
-              border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-              color: 'var(--ui-text, #f6f4f0)',
-              borderRadius: 'var(--ui-radius, 16px)',
-              padding: 20,
-              boxShadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-              ...style,
-            }
-          : {
-              background: 'var(--ui-glass-strong, rgba(255, 255, 255, 0.14))',
-              border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-              color: 'var(--ui-text, #f6f4f0)',
-              borderRadius: 'var(--ui-radius, 16px)',
-              padding: 20,
-              boxShadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-            }
-      }
+      data-ui="dialog-content"
+      style={{ ...surface, padding: 20, boxShadow: visual.shadow,
+        ...(modal && portalled ? { position: 'fixed', zIndex: 100, top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 'min(420px, calc(100vw - 32px))', maxHeight: 'calc(100dvh - 32px)', overflow: 'auto' } : {}),
+        ...style }}
     />
   );
 

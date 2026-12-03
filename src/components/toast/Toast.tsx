@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { useControllableState } from '../../utils/useControllableState';
 import { useToastContext } from './toast.context';
+import { surface, visual } from '../../utils/visual';
 import type { ToastProps, ToastViewportProps } from './toast.types';
 
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>((props, forwardedRef) => {
@@ -145,26 +146,8 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>((props, forwar
       onPointerLeave={handlePointerLeave}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      style={
-        style
-          ? {
-              padding: 14,
-              borderRadius: 14,
-              background: 'var(--ui-glass-strong, rgba(255, 255, 255, 0.14))',
-              border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-              color: 'var(--ui-text, #f6f4f0)',
-              boxShadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-              ...style,
-            }
-          : {
-              padding: 14,
-              borderRadius: 14,
-              background: 'var(--ui-glass-strong, rgba(255, 255, 255, 0.14))',
-              border: '1px solid var(--ui-border, rgba(255, 255, 255, 0.18))',
-              color: 'var(--ui-text, #f6f4f0)',
-              boxShadow: 'var(--ui-shadow, 0 20px 60px rgba(10, 16, 19, 0.35))',
-            }
-      }
+      data-ui="toast"
+      style={{ ...surface, display: 'grid', gap: 4, padding: '12px 14px', boxShadow: visual.shadow, ...style }}
     >
       {children}
     </div>
@@ -191,7 +174,7 @@ export const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps
                 bottom: 24,
                 display: 'grid',
                 gap: 12,
-                width: 'min(90vw, 320px)',
+                width: 'min(calc(100vw - 32px), 360px)', zIndex: 110,
                 ...style,
               }
             : {
@@ -200,7 +183,7 @@ export const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps
                 bottom: 24,
                 display: 'grid',
                 gap: 12,
-                width: 'min(90vw, 320px)',
+                width: 'min(calc(100vw - 32px), 360px)', zIndex: 110,
               }
         }
       >
@@ -219,8 +202,8 @@ export const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps
           >
             {toast.content ?? (
               <>
-                {toast.title ? <div>{toast.title}</div> : null}
-                {toast.description ? <div>{toast.description}</div> : null}
+                {toast.title ? <div style={{ fontWeight: 600 }}>{toast.title}</div> : null}
+                {toast.description ? <div style={{ color: visual.muted, fontSize: 13 }}>{toast.description}</div> : null}
               </>
             )}
           </Toast>

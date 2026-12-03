@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { control, floating, optionAppearance, visual } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 import { useOutsideDismiss } from '../../utils/useOutsideDismiss';
 
@@ -9,6 +10,8 @@ export interface DropdownMenuItem {
   disabled?: boolean;
 }
 export interface DropdownMenuProps {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   trigger: React.ReactNode;
   items: readonly DropdownMenuItem[];
   onSelect: (value: string) => void;
@@ -21,7 +24,7 @@ export interface DropdownMenuProps {
   itemClassName?: string;
 }
 export function DropdownMenu({trigger, items, onSelect, open, defaultOpen = false, onOpenChange,
-  className, triggerClassName, menuClassName, itemClassName}: DropdownMenuProps) {
+  className, triggerClassName, menuClassName, itemClassName, unstyled = false}: DropdownMenuProps) {
   const id = React.useId();
   const root = React.useRef<HTMLDivElement>(null);
   const button = React.useRef<HTMLButtonElement>(null);
@@ -59,20 +62,20 @@ export function DropdownMenu({trigger, items, onSelect, open, defaultOpen = fals
     if (target) { event.preventDefault(); refs.current.get(target.value)?.focus(); }
   }
   return (
-    <div ref={root} className={className} data-ui="dropdown-menu">
-      <button ref={button} type="button" id={id + '-trigger'} className={triggerClassName}
+    <div ref={root} className={className} data-ui="dropdown-menu" style={unstyled ? undefined : { position: "relative", width: "fit-content", maxWidth: "100%" }}>
+      <button ref={button} type="button" id={id + '-trigger'} className={triggerClassName} style={unstyled ? undefined : { ...control, display: 'inline-flex', alignItems: 'center', gap: 12 }}
         aria-haspopup="menu" aria-expanded={shown} aria-controls={id}
         onClick={() => { direction.current = 'first'; setShown(!shown); }}
         onKeyDown={event => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault(); direction.current = event.key === 'ArrowUp' ? 'last' : 'first'; setShown(true);
           }
-        }}>{trigger}</button>
+        }}>{trigger}{!unstyled && <span aria-hidden="true" style={{ color: visual.muted }}>⌄</span>}</button>
       <div ref={menu} id={id} role="menu" aria-labelledby={id + '-trigger'} tabIndex={-1}
-        hidden={!shown} className={menuClassName} onKeyDown={handleKeys}>
+        hidden={!shown} className={menuClassName} style={unstyled ? undefined : { ...floating, display: shown ? 'grid' : 'none', gap: 2, position: 'absolute', top: 'calc(100% + 5px)', zIndex: 30, minWidth: 170, maxWidth: 'min(280px, 80vw)', maxHeight: 260, overflowY: 'auto' }} onKeyDown={handleKeys}>
         {items.map(item => (
           <button type="button" role="menuitem" tabIndex={-1} disabled={item.disabled}
-            key={item.value} className={itemClassName}
+            key={item.value} className={itemClassName} style={unstyled ? undefined : optionAppearance(false, item.disabled)}
             ref={node => { if (node) refs.current.set(item.value, node); else refs.current.delete(item.value); }}
             onClick={() => { if (!item.disabled) { closeAndRestore(); onSelect(item.value); } }}>
             {item.label}

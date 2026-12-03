@@ -25,7 +25,7 @@
 
 `ui-sucks` is intentionally small, strict, and boring in the right places:
 
-- Headless by default, so your design system owns the presentation
+- Accessible behavior with a restrained visual baseline and configurable design tokens
 - TypeScript-first with exported public types
 - Tree-shakeable ESM and CJS builds
 - Accessibility-focused behavior and ARIA wiring
@@ -56,7 +56,7 @@
 
 Version 0.2.0 includes form, navigation and presentation components with overridable styles. See the [component catalog](./docs/COMPONENT-CATALOG.md).
 
-The proposed next release adds [Accordion](./docs/ACCORDION.md), Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [the new primitives API](./docs/PRIMITIVES.md). New primitives have no decorative default styles.
+The library includes [Accordion](./docs/ACCORDION.md), Combobox, Tooltip, Popover, Dropdown Menu and Drawer. See [the new primitives API](./docs/PRIMITIVES.md). New primitives use a consistent solid-color visual baseline; use unstyled to supply your own appearance. See [design tokens](./docs/DESIGN-SYSTEM.md).
 
 ## Component Atlas
 
