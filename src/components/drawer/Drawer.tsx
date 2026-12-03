@@ -31,6 +31,17 @@ export function Drawer({trigger, title, children, open, defaultOpen = false, onO
     if (shown && !node.open) node.showModal();
     else if (!shown && node.open) { node.close(); button.current?.focus(); }
   }, [shown]);
+  React.useEffect(() => {
+    const node = dialog.current;
+    if (!shown || !node) return;
+    function handleOutside(event: PointerEvent) {
+      if (event.target !== node || !node) return;
+      const rect = node.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setShown(false);
+    }
+    node.addEventListener('pointerdown', handleOutside);
+    return () => node.removeEventListener('pointerdown', handleOutside);
+  }, [shown, setShown]);
   useLayerMotion(shown, dialog, !unstyled);
   const horizontal = side === 'left' || side === 'right';
   const placement: React.CSSProperties = horizontal
@@ -42,7 +53,6 @@ export function Drawer({trigger, title, children, open, defaultOpen = false, onO
         aria-expanded={shown} aria-controls={id} onClick={() => setShown(true)}>{trigger}</button>
       <dialog ref={dialog} id={id} aria-labelledby={id + '-title'} className={className}
         data-ui="drawer" data-side={side} style={{...(unstyled ? {} : { ...surface, borderRadius: 0, padding: 'clamp(16px, 4vw, 24px)', boxShadow: visual.shadow }), ...placement, boxSizing: 'border-box', overflow: 'auto'}}
-        onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setShown(false); } }}
         onCancel={event => { event.preventDefault(); setShown(false); }}
         onClose={() => { if (dialog.current && !dialog.current.open && shown) setShown(false); }}>
         <div style={unstyled ? undefined : { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingBottom: 16, marginBottom: 20, borderBottom: '1px solid ' + visual.border }}>
