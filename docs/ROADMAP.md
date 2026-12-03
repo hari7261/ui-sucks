@@ -1,19 +1,15 @@
 # Roadmap
 
-## Short Term
+## v0.3.0 release candidate
 
-- Expand the primitive set around forms and overlays
-- Add more component-level tests around focus and dismissal behavior
-- Add benchmark snapshots for interaction-heavy primitives
+- Accordion, Combobox, Tooltip, Popover, Dropdown Menu and Drawer
+- Focus and keyboard regression coverage
+- Dedicated package exports and size budgets
+- React 19 runtime/type validation, example builds and ESM/CJS smoke checks
+- Responsive solid-color workshop examples
 
-## Medium Term
+## Future work
 
-- Ship form building blocks such as `Input`, `Textarea`, `Select`, and `Combobox`
-- Add menu primitives such as `DropdownMenu`, `Tooltip`, and `Popover`
-- Add layout primitives such as `Tabs`, `Accordion`, and `BentoGrid`
-
-## Long Term
-
-- Introduce framework integration examples beyond Vite and Next.js
-- Document composition recipes for design systems built on top of the library
-- Add dedicated accessibility audits to CI
+- Command palette, table and additional layout primitives
+- Browser/assistive-technology accessibility audits, nested overlay support and positioning
+- Performance benchmarks and additional framework integration recipes

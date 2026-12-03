@@ -7,9 +7,10 @@ export function useOutsideDismiss(
 ) {
   React.useEffect(() => {
     if (!open) return;
+    let dismissed = false;
     function handle(event: Event) {
       if (root.current && event.target instanceof Node && !root.current.contains(event.target)) {
-        onDismiss();
+        if (!dismissed) { dismissed = true; onDismiss(); }
       }
     }
     document.addEventListener('pointerdown', handle);

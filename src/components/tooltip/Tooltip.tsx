@@ -19,6 +19,16 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
   const dismissed = React.useRef(false);
   const clear = React.useCallback(() => { if (timer.current !== null) clearTimeout(timer.current); timer.current = null; }, []);
   React.useEffect(() => clear, [clear]);
+  React.useEffect(() => {
+    if (!open) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        clear(); dismissed.current = true; setOpen(false);
+      }
+    }
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [open, clear]);
   function show(wait: number) {
     clear();
     if (dismissed.current) return;
@@ -36,8 +46,7 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
       onMouseLeave={() => { hovered.current = false; hideIfInactive(); }}>
       <button type="button" className={triggerClassName} aria-describedby={id}
         onFocus={() => { focused.current = true; show(0); }}
-        onBlur={() => { focused.current = false; hideIfInactive(); }}
-        onKeyDown={event => { if (event.key === 'Escape' && open) { clear(); dismissed.current = true; setOpen(false); event.stopPropagation(); } }}>
+        onBlur={() => { focused.current = false; hideIfInactive(); }}>
         {trigger}
       </button>
       <span id={id} role="tooltip" hidden={!open} className={contentClassName}>{content}</span>

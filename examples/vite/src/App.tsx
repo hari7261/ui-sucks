@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { PrimitiveShowcase } from '../../shared/PrimitiveShowcase';
+import '../../shared/primitives.css';
 
 import {
   Button,
@@ -67,6 +69,7 @@ function Playground() {
         </div>
       </section>
 
+      <PrimitiveShowcase />
       <ToastViewport style={toastViewportStyle} />
     </main>
   );

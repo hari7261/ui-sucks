@@ -27,16 +27,26 @@ export function Popover({trigger, label, children, open, defaultOpen = false, on
   React.useEffect(() => {
     if (shown && panel.current) (getFirstFocusableElement(panel.current) ?? panel.current).focus();
   }, [shown]);
-  function closeAndRestore() { setShown(false); button.current?.focus(); }
+  const closeAndRestore = React.useCallback(() => { setShown(false); button.current?.focus(); }, [setShown]);
+  React.useEffect(() => {
+    if (!shown) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented && event.target instanceof Node && root.current?.contains(event.target)) {
+        event.preventDefault();
+        closeAndRestore();
+      }
+    }
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [shown, closeAndRestore]);
   return (
     <div ref={root} className={className} data-ui="popover">
       <button ref={button} type="button" className={triggerClassName} aria-haspopup="dialog"
-        aria-expanded={shown} aria-controls={id} onClick={() => setShown(!shown)}
-        onKeyDown={event => { if (shown && event.key === 'Escape') { event.preventDefault(); closeAndRestore(); } }}>
+        aria-expanded={shown} aria-controls={id} onClick={() => setShown(!shown)}>
         {trigger}
       </button>
       <div id={id} ref={panel} role="dialog" aria-label={label} tabIndex={-1} hidden={!shown}
-        className={contentClassName} onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); event.stopPropagation(); closeAndRestore(); } }}>
+        className={contentClassName}>
         {children}
       </div>
     </div>

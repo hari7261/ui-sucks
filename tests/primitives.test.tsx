@@ -81,8 +81,14 @@ describe('DropdownMenu', () => {
 describe('Drawer', () => {
   it('synchronizes modal open and close with native dialog methods', async () => {
     const user = userEvent.setup();
-    const show = vi.spyOn(HTMLDialogElement.prototype,'showModal').mockImplementation(function(this: HTMLDialogElement) { this.setAttribute('open',''); });
-    vi.spyOn(HTMLDialogElement.prototype,'close').mockImplementation(function(this: HTMLDialogElement) { this.removeAttribute('open'); });
+    const prototype = HTMLDialogElement.prototype;
+    const savedShow = Object.getOwnPropertyDescriptor(prototype, 'showModal');
+    const savedClose = Object.getOwnPropertyDescriptor(prototype, 'close');
+    const show = vi.fn(function(this: HTMLDialogElement) { this.setAttribute('open',''); });
+    const close = vi.fn(function(this: HTMLDialogElement) { this.removeAttribute('open'); });
+    Object.defineProperty(prototype, 'showModal', { configurable: true, writable: true, value: show });
+    Object.defineProperty(prototype, 'close', { configurable: true, writable: true, value: close });
+    try {
     render(<Drawer trigger="Settings" title="Account settings" side="left">Preferences</Drawer>);
     const trigger = screen.getByRole('button',{name:'Settings'});
     await user.click(trigger);
@@ -91,6 +97,13 @@ describe('Drawer', () => {
     expect(dialog).toHaveAttribute('data-side','left');
     fireEvent(dialog,new Event('cancel',{cancelable:true}));
     expect(dialog).not.toHaveAttribute('open');
+    expect(close).toHaveBeenCalled();
     expect(trigger).toHaveFocus();
+    } finally {
+      if (savedShow) Object.defineProperty(prototype, 'showModal', savedShow);
+      else Reflect.deleteProperty(prototype, 'showModal');
+      if (savedClose) Object.defineProperty(prototype, 'close', savedClose);
+      else Reflect.deleteProperty(prototype, 'close');
+    }
   });
 });

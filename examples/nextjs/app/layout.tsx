@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type * as React from 'react';
+import '../../shared/primitives.css';
 
 export const metadata: Metadata = {
   title: 'ui-sucks Next.js Example',
@@ -13,8 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         style={{
           margin: 0,
           fontFamily: '"IBM Plex Sans", "Segoe UI", sans-serif',
-          background:
-            'linear-gradient(180deg, #f8f4eb 0%, #e9eef0 100%)',
+          background: '#f8f4eb',
           color: '#152127',
         }}
       >

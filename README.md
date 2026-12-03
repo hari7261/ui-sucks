@@ -16,12 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/component-atlas.svg" alt="ui-sucks glassmorphism component atlas showing more than twenty named UI primitives in a premium roadmap visual." width="100%" />
-</p>
-
-<p align="center">
   <sub>
-    Documentation v1. The atlas visualizes the broader primitive vision. Repository version <code>0.2.0</code> includes core primitives and additional UI components. See the component catalog for the release inventory.
+    Documentation v1. Repository version <code>0.2.0</code> includes core primitives and additional UI components. See the component catalog for the release inventory.
   </sub>
 </p>
 
@@ -64,7 +60,7 @@ The proposed next release adds [Accordion](./docs/ACCORDION.md), Combobox, Toolt
 
 ## Component Atlas
 
-The SVG atlas in this README is a visual roadmap that highlights the broader primitive direction for the repository, including:
+The [archived SVG atlas](./docs/assets/component-atlas.svg) is a visual roadmap that highlights the broader primitive direction for the repository, including:
 
 - Button
 - Icon Button
