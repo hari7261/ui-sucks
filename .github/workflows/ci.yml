@@ -45,7 +45,10 @@ jobs:
       - name: Validate
         run: pnpm smoke
 
-      - name: Build Vite example
+      - name: Typecheck documentation site
+        run: pnpm --filter vite-example exec tsc --noEmit
+
+      - name: Build documentation site
         run: pnpm --filter vite-example build
 
       - name: Build Next.js example
