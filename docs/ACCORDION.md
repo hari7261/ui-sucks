@@ -19,3 +19,5 @@ Pass `value` with `onValueChange` for controlled state, or `defaultValue` for un
 Use `multiple` to expand several panels; `collapsible={false}` prevents closing the last expanded panel (it does not automatically open one initially).
 Use `headingLevel` to fit the document outline, and `triggerClassName` / `panelClassName` to style elements.
 Enter/Space activate the native trigger. Up/Down wrap around enabled triggers; Home/End move to the first/last enabled trigger. Panels remain mounted and are hidden when collapsed.
+
+Pass `unstyled` to disable default styling while preserving behavior.

@@ -1,7 +1,10 @@
 'use client';
 import * as React from 'react';
+import { control, visual } from '../../utils/visual';
 
 export interface TooltipProps {
+  /** Disable default appearance to supply your own styles. */
+  unstyled?: boolean;
   trigger: React.ReactNode;
   content: React.ReactNode;
   className?: string;
@@ -10,7 +13,7 @@ export interface TooltipProps {
   delay?: number;
 }
 export function Tooltip({trigger, content, className, triggerClassName, contentClassName,
-  delay = 300}: TooltipProps) {
+  unstyled = false, delay = 300}: TooltipProps) {
   const id = React.useId();
   const [open, setOpen] = React.useState(false);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -41,15 +44,15 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
     }
   }
   return (
-    <span className={className} data-ui="tooltip"
+    <span className={className} data-ui="tooltip" style={unstyled ? undefined : { position: "relative", display: "inline-flex", alignItems: "center" }}
       onMouseEnter={() => { hovered.current = true; show(delay); }}
       onMouseLeave={() => { hovered.current = false; hideIfInactive(); }}>
-      <button type="button" className={triggerClassName} aria-describedby={id}
+      <button type="button" className={triggerClassName} aria-describedby={id} style={unstyled ? undefined : control}
         onFocus={() => { focused.current = true; show(0); }}
         onBlur={() => { focused.current = false; hideIfInactive(); }}>
         {trigger}
       </button>
-      <span id={id} role="tooltip" hidden={!open} className={contentClassName}>{content}</span>
+      <span id={id} role="tooltip" hidden={!open} className={contentClassName} style={unstyled ? undefined : { display: open ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, zIndex: 30, width: 'max-content', maxWidth: 'min(250px, 80vw)', padding: '7px 10px', background: 'var(--ui-tooltip-bg, #292d34)', color: 'var(--ui-tooltip-text, #fff)', fontFamily: visual.font, fontSize: 12, lineHeight: 1.5, borderRadius: 4 }}>{content}</span>
     </span>
   );
 }
