@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { useFloatingLayer } from '../../utils/useFloatingLayer';
+import { useLayerMotion } from '../../utils/motion';
 import { field, floating, optionAppearance, visual } from '../../utils/visual';
 import { useControllableState } from '../../utils/useControllableState';
 import { useOutsideDismiss } from '../../utils/useOutsideDismiss';
@@ -32,6 +34,7 @@ export function Combobox({label, options, value, defaultValue = '', onValueChang
   const id = React.useId();
   const root = React.useRef<HTMLDivElement>(null);
   const input = React.useRef<HTMLInputElement>(null);
+  const list = React.useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useControllableState({value, defaultValue, onChange: onValueChange});
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
@@ -41,6 +44,13 @@ export function Combobox({label, options, value, defaultValue = '', onValueChang
   const enabled = matches.filter(o => !o.disabled);
   const activeOption = enabled.find(o => o.value === active);
   const shown = open && !disabled;
+  const placement = useFloatingLayer(shown && !unstyled, input, list, true);
+  useLayerMotion(shown, list, !unstyled);
+  React.useEffect(() => {
+    if (!shown || !active) return;
+    const node = document.getElementById(id + '-option-' + encodeURIComponent(active));
+    node?.scrollIntoView?.({ block: 'nearest' });
+  }, [shown, active, id]);
   const dismiss = React.useCallback(() => { setOpen(false); setActive(null); setQuery(''); }, []);
   useOutsideDismiss(root, shown, dismiss);
   function choose(option: ComboboxOption) {
@@ -76,23 +86,25 @@ export function Combobox({label, options, value, defaultValue = '', onValueChang
         aria-activedescendant={shown && activeOption ? optionId(activeOption.value) : undefined}
         value={shown ? query : selectedLabel}
         onClick={() => { if (!shown) { setQuery(''); setOpen(true); } }}
+        onBlur={event => { if (!root.current?.contains(event.relatedTarget)) dismiss(); }}
         onChange={event => { setQuery(event.target.value); setActive(null); setOpen(true); }}
         onKeyDown={navigate}
       />
       {name && <input type="hidden" name={name} value={selected} disabled={disabled} />}
-      <div id={id + '-list'} role="listbox" aria-label={label} hidden={!shown} className={listClassName} style={unstyled ? undefined : { ...floating, display: shown ? 'grid' : 'none', gap: 2, maxHeight: 240, overflowY: 'auto', position: 'absolute', zIndex: 20, top: '100%', width: '100%' }}>
+      <div ref={list} id={id + '-list'} role="listbox" aria-label={label} hidden={!shown} className={listClassName} style={unstyled ? undefined : { ...floating, display: shown ? 'grid' : 'none', gap: 2, maxHeight: 240, overflowY: 'auto', position: 'absolute', zIndex: 20, top: '100%', width: '100%', ...placement }}>
         {matches.map(option => (
           <div key={option.value} id={optionId(option.value)} role="option" tabIndex={-1}
             aria-selected={selected === option.value} aria-disabled={option.disabled || undefined}
             className={optionClassName} style={unstyled ? undefined : optionAppearance(activeOption?.value === option.value || selected === option.value, option.disabled)} data-active={activeOption?.value === option.value ? '' : undefined}
+            onMouseEnter={() => { if (!option.disabled) setActive(option.value); }}
             onMouseDown={event => event.preventDefault()}
             onClick={() => choose(option)}
             onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(option); } }}>
             {option.label}{!unstyled && selected === option.value && <span aria-hidden="true" style={{ float: 'right' }}>✓</span>}
           </div>
         ))}
+        {shown && matches.length === 0 && <div role="status" style={unstyled ? undefined : { padding: '10px 12px', color: visual.muted, fontSize: 13 }}>{emptyMessage}</div>}
       </div>
-      {shown && matches.length === 0 && <div role="status" style={unstyled ? undefined : { ...floating, padding: 10 }}>{emptyMessage}</div>}
     </div>
   );
 }

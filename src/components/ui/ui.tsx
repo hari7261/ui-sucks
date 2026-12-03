@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { useControllableState } from '../../utils/useControllableState';
 
+import { useReducedMotion } from '../../utils/motion';
 import { visual, field, surface } from '../../utils/visual';
 const tokens = {
   glass: visual.surface, glassStrong: visual.raised, border: visual.border,
@@ -361,6 +362,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     { checked, defaultChecked, onCheckedChange, style, disabled, onClick, ...props },
     ref,
   ) => {
+    const reducedMotion = useReducedMotion();
     const [isChecked, setChecked] = useControllableState<boolean>({
       value: checked,
       defaultValue: defaultChecked ?? false,
@@ -397,6 +399,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             borderRadius: 999,
             border: `1px solid ${tokens.border}`,
             background: isChecked ? tokens.accent : '#777d87',
+            transition: reducedMotion ? 'none' : 'background-color 160ms ease',
             boxSizing: 'border-box',
             opacity: disabled ? 0.5 : 1,
             padding: 2,
@@ -413,6 +416,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             borderRadius: '50%',
             background: '#fff',
             transform: `translateX(${isChecked ? '16px' : '0'})`,
+            transition: reducedMotion ? 'none' : 'transform 160ms cubic-bezier(.2,.8,.2,1)',
           }}
         />
       </button>
