@@ -1,9 +1,9 @@
 .primitive-showcase {
-  --line: #c8cec9;
-  --ink: #1c2824;
-  --muted: #4c5a53;
+  --line: #dddddd;
+  --ink: #191919;
+  --muted: #666666;
   --surface: #fff;
-  --accent: #155743;
+  --accent: #191919;
   box-sizing: border-box;
   width: min(100%, 900px);
   margin: 48px auto 0;
@@ -23,7 +23,7 @@
   border-radius: 4px; padding: 10px 12px;
 }
 .primitive-control { cursor: pointer; min-height: 44px; }
-.primitive-control:hover, .primitive-option:hover { background: #edf3ef; }
+.primitive-control:hover, .primitive-option:hover { background: #f5f5f5; }
 .primitive-showcase :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .primitive-field { display: grid; gap: 8px; }
 .primitive-input { width: 100%; min-height: 44px; }
@@ -35,12 +35,12 @@
 .primitive-options, .primitive-flyout, .primitive-tooltip { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px; }
 .primitive-options { display: grid; gap: 2px; max-height: 230px; overflow-y: auto; min-width: 160px; }
 .primitive-option { width: 100%; text-align: left; cursor: pointer; border-color: transparent; }
-.primitive-option[data-active], .primitive-option[aria-selected="true"], .primitive-option:focus-visible { background: #dcebe1; }
-.primitive-option:disabled, .primitive-option[aria-disabled="true"] { color: #767d79; cursor: not-allowed; }
+.primitive-option[data-active], .primitive-option[aria-selected="true"], .primitive-option:focus-visible { background: #eeeeee; }
+.primitive-option:disabled, .primitive-option[aria-disabled="true"] { color: #777777; cursor: not-allowed; }
 .primitive-output { display: block; color: var(--muted); margin-top: 10px; font-size: .875rem; }
 .primitive-tooltip { display: block; margin-top: 8px; line-height: 1.5; max-width: 230px; }
 .primitive-flyout { margin-top: 8px; }
 .primitive-drawer { border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 24px; }
-.primitive-drawer::backdrop { background: rgba(20, 32, 26, .45); }
+.primitive-drawer::backdrop { background: rgba(0, 0, 0, .45); }
 .primitive-drawer h2 { margin: 0 0 18px; }
 @media (max-width: 600px) { .primitive-row { grid-template-columns: 1fr; gap: 14px; } }

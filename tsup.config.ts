@@ -1,8 +1,10 @@
 import { defineConfig } from 'tsup';
+import { copyFile } from 'node:fs/promises';
 
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
+    collection: 'src/components/collection/index.ts',
     button: 'src/components/button/index.ts',
     dialog: 'src/components/dialog/index.ts',
     toast: 'src/components/toast/index.ts',
@@ -18,6 +20,7 @@ export default defineConfig({
   dts: true,
   sourcemap: true,
   clean: true,
+  onSuccess: async () => { await copyFile('src/components/collection/styles.css', 'dist/styles.css'); },
   minify: true,
   treeshake: true,
   splitting: false,

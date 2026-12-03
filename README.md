@@ -17,7 +17,7 @@
 
 <p align="center">
   <sub>
-    Documentation v1. Repository version <code>0.2.0</code> includes core primitives and additional UI components. See the component catalog for the release inventory.
+    The source preview contains 76 component families, including 50 new additions. Check npm release history for published availability.
   </sub>
 </p>
 
@@ -31,6 +31,17 @@
 - Accessibility-focused behavior and ARIA wiring
 - Minimal dependency surface with React and React DOM as peers
 - Production-ready release flow with Changesets, CI, tests, and size budgets
+
+## New monochrome collection (source preview)
+
+50 new components, organized into categories and related families: searchable tables, command menus, calendars, form controls, progress indicators, layouts, and composed patterns. Every component has a working example in the documentation site.
+
+```tsx
+import { SearchField, Checklist } from 'ui-sucks/collection';
+import 'ui-sucks/styles.css';
+```
+
+The optional stylesheet provides the new collection’s responsive monochrome appearance. [Inventory and API conventions](./docs/COLLECTION.md) · [Design tokens](./docs/DESIGN-SYSTEM.md). These additions are pending publication; the package version is not bumped by this branch.
 
 ## Current Production Components
 

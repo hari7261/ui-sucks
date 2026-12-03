@@ -58,7 +58,7 @@ export function Tooltip({trigger, content, className, triggerClassName, contentC
         onBlur={() => { focused.current = false; hideIfInactive(); }}>
         {trigger}
       </button>
-      <span ref={tip} id={id} role="tooltip" hidden={!open} className={contentClassName} style={unstyled ? undefined : { display: open ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, zIndex: 30, width: 'max-content', maxWidth: 'min(250px, 80vw)', padding: '7px 10px', background: 'var(--ui-tooltip-bg, #292d34)', color: 'var(--ui-tooltip-text, #fff)', fontFamily: visual.font, fontSize: 12, lineHeight: 1.5, borderRadius: 4, ...placement }}>{content}</span>
+      <span ref={tip} id={id} role="tooltip" hidden={!open} className={contentClassName} style={unstyled ? undefined : { display: open ? 'block' : 'none', position: 'absolute', top: '100%', left: 0, zIndex: 30, width: 'max-content', maxWidth: 'min(250px, 80vw)', padding: '7px 10px', background: 'var(--ui-tooltip-bg, #292929)', color: 'var(--ui-tooltip-text, #fff)', fontFamily: visual.font, fontSize: 12, lineHeight: 1.5, borderRadius: 4, ...placement }}>{content}</span>
     </span>
   );
 }
