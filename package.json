@@ -150,7 +150,7 @@
     "tsup": "^8.4.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.1",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   },
   "size-limit": [
     {
