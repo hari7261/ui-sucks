@@ -31,7 +31,7 @@ jobs:
       - run: pnpm build
       - run: pnpm --filter vite-example exec tsc --noEmit
       - run: pnpm --filter vite-example build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: examples/vite/dist
   deploy:
