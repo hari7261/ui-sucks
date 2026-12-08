@@ -44,7 +44,23 @@ jobs:
       - name: Validate
         run: pnpm smoke
 
-      - name: Create release pull request or publish
+      - name: Check for pending changesets
+        id: changesets
+        run: |
+          if find .changeset -maxdepth 1 -name '*.md' ! -iname 'README.md' -print -quit | grep -q .; then
+            echo 'pending=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'pending=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare version changes for review
+        if: steps.changesets.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/prepare-release.sh
+
+      - name: Publish reviewed versions
+        if: steps.changesets.outputs.pending == 'false'
         uses: changesets/action@v1
         with:
           publish: pnpm release

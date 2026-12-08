@@ -36,7 +36,7 @@ corepack pnpm publish --access public
 
 ## Automated Release
 
-The repository includes a GitHub Actions release workflow.
+The release workflow prepares version changes on `changeset-release/main`. If repository settings restrict automated pull requests, the workflow summary links to the prepared changes so a maintainer can open the release PR. Merging the version changes triggers publication.
 
 Required repository secrets:
 
