@@ -182,6 +182,16 @@ const controlled = [
 ] as const;
 export const collection: Entry[] = [
   entry(
+    'NewsletterSignup',
+    'Forms',
+    'A terminal-inspired newsletter signup with asynchronous feedback.',
+    '<NewsletterSignup onSubscribe={subscribe} />',
+    () => <UI.NewsletterSignup onSubscribe={() => Promise.resolve()} description="Preview only. No email is sent or stored." />,
+    [['onSubscribe', '(email: string) => void | Promise<void>', 'Connect your subscription service'], ['title', 'ReactNode', 'Headline'], ['description', 'string', 'Supporting copy']],
+    'Native email validation, pending state and accessible success or error feedback. Preview uses a local callback only.',
+    'Newsletter',
+  ),
+  entry(
     'CopyButton',
     'Actions',
     'One click to copy, with honest success and failure feedback.',
