@@ -45,7 +45,7 @@ export function NewsletterSignup({
       <div className="us-newsletter-card">
         <div className="us-newsletter-bar">
           <span className="us-newsletter-lights" aria-hidden="true"><i /><i /><i /></span>
-          <span>// 10 <span>Newsletter</span></span>
+          <span>{'// 10 '}<span>Newsletter</span></span>
         </div>
         <div className="us-newsletter-body">
           <div className="us-newsletter-command" aria-hidden="true">
