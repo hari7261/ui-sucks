@@ -182,6 +182,31 @@ const controlled = [
 ] as const;
 export const collection: Entry[] = [
   entry(
+    'ExpandableProductCard',
+    'Data display',
+    'An industrial product card with expandable technical specifications.',
+    '<ExpandableProductCard title="Series 9" heading="Forged durability" description="Precision milled steel." specifications={[{label:"Hardness",value:58,unit:"HRC"}]} />',
+    () => (
+      <UI.ExpandableProductCard
+        title="steel | series-9"
+        badge="titanium"
+        heading="forged durability"
+        description="Precision-milled and hand-finished to achieve a uniform, low-reflection surface."
+        image={{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%233a3a3a'/%3E%3Cpath d='M120 80 L280 80 L320 160 L280 240 L120 240 L80 160 Z' fill='%235a5a5a'/%3E%3Ccircle cx='200' cy='150' r='45' fill='%232a2a2a' stroke='%238a8a8a' stroke-width='3'/%3E%3Ccircle cx='200' cy='150' r='22' fill='%234d4d4d' stroke='%23aaaaaa' stroke-width='2'/%3E%3Cpath d='M200 105V195 M155 150H245' stroke='%23999999' stroke-width='4'/%3E%3C/svg%3E",
+          alt: 'Machined steel core diagram',
+          caption: 'fig 1. — machined steel core',
+        }}
+        metadata={[{label:'Finish',value:'brushed'},{label:'Grade',value:'316L'},{label:'Origin',value:'Sweden'},{label:'Weight',value:2.4,unit:'kg'}]}
+        specifications={[{label:'Tensile strength',value:1450,unit:'MPa'},{label:'Hardness',value:58,unit:'HRC'},{label:'Operating temp',value:'−40 to 180',unit:'°C'},{label:'Coating',value:'DLC',unit:'(black)'},{label:'Tolerance',value:'±0.02',unit:'mm'},{label:'Warranty',value:10,unit:'years'}]}
+      />
+    ),
+    [['title / heading', 'string', 'Product and details headings'], ['image', '{src, alt, caption?}', 'Optional product illustration'], ['metadata / specifications', 'ProductSpecification[]', 'Product attributes'], ['open / defaultOpen', 'boolean', 'Controlled or initial expansion'], ['onOpenChange', '(open: boolean) => void', 'Expansion updates']],
+    'Native button keyboard activation, named details region, responsive layout and reduced-motion support.',
+    'Product cards',
+  ),
+
+  entry(
     'CopyButton',
     'Actions',
     'One click to copy, with honest success and failure feedback.',
