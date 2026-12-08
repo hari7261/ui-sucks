@@ -60,7 +60,14 @@ try {
     await page.getByRole('button',{name:'Forms',exact:true}).click();
     assert(formRoutes.includes('#/newsletter-signup'));
     assert.deepEqual(await hrefs(page.locator('.component-tile')), formRoutes);
-    if(width<760){await page.getByRole('button',{name:'Menu',exact:true}).click();await page.locator('.sidebar summary').filter({hasText:'Forms'}).click();await page.locator('.sidebar').getByRole('link',{name:'Password Field'}).click();assert.equal(await page.locator('.sidebar').isVisible(),false);}
+    if (width < 760) {
+      await page.getByRole('button', {name:'Menu', exact:true}).click();
+      const sidebar = page.locator('.sidebar');
+      await sidebar.locator('summary').filter({hasText:'Forms'}).click();
+      await sidebar.getByRole('link', {name:'Password Field'}).click();
+      await page.getByRole('heading', {level:1, name:'Password Field'}).waitFor();
+      await sidebar.waitFor({state:'hidden'});
+    }
     assert.deepEqual(errors,[],'No browser exceptions');
     await context.close(); console.log(`Collection: ${routes.length} routes + interactions passed at ${width}px`);
   }
