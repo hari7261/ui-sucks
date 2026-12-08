@@ -12,7 +12,15 @@ try {
     await page.goto(url);
     await page.locator('.component-tile').first().waitFor();
     const routes = await page.locator('.component-tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
-    assert.equal(routes.length,76,'Expected 26 existing + 50 new component families');
+    const hrefs = locator => locator.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')).sort());
+    const navigation = page.locator('.sidebar .category-nav');
+    const expectedRoutes = await hrefs(navigation.locator('a'));
+    const formRoutes = await hrefs(navigation.filter({has: page.locator('summary', {hasText: 'Forms'})}).locator('a'));
+    assert.deepEqual([...routes].sort(), expectedRoutes, 'Every navigation entry has a catalog tile');
+    assert.equal(new Set(routes).size, routes.length, 'Every component has a unique route');
+    for (const id of ['studio-button', 'expandable-product-card', 'newsletter-signup']) {
+      assert(routes.includes('#/' + id), 'Missing catalog entry: ' + id);
+    }
     for(const route of routes) {
       await page.goto(url+route);
       await page.locator('.preview').waitFor();
@@ -46,11 +54,12 @@ try {
     await page.goto(url);
     await page.getByRole('searchbox',{name:'Search the collection'}).fill('does not exist');
     await page.getByRole('button',{name:'Reset filters'}).click();
-    assert.equal(await page.locator('.component-tile').count(),76);
+    assert.deepEqual(await hrefs(page.locator('.component-tile')), expectedRoutes);
     await page.getByRole('button',{name:'Forms',exact:true}).click();
-    assert.equal(await page.locator('.component-tile').count(),17);
+    assert(formRoutes.includes('#/newsletter-signup'));
+    assert.deepEqual(await hrefs(page.locator('.component-tile')), formRoutes);
     if(width<760){await page.getByRole('button',{name:'Menu',exact:true}).click();await page.locator('.sidebar summary').filter({hasText:'Forms'}).click();await page.locator('.sidebar').getByRole('link',{name:'Password Field'}).click();assert.equal(await page.locator('.sidebar').isVisible(),false);}
     assert.deepEqual(errors,[],'No browser exceptions');
-    await context.close(); console.log(`Collection: 76 routes + interactions passed at ${width}px`);
+    await context.close(); console.log(`Collection: ${routes.length} routes + interactions passed at ${width}px`);
   }
 } finally {await browser.close();}
