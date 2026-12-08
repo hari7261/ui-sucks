@@ -180,7 +180,21 @@ const controlled = [
   ['value / defaultValue', 'see TypeScript', 'Controlled value or initial local state'],
   ['onValueChange', '(value) => void', 'Receive updates'],
 ] as const;
+function StudioButtonDemo() {
+  const [selected, setSelected] = React.useState('');
+  const groups = ['Tactile', 'Editorial', 'Frames', 'Shapes', 'Fill', 'Motion'];
+  return <div style={{width:'100%',display:'grid',gap:24}}>
+    {groups.map((group,index) => <section key={group} style={{minWidth:0}}>
+      <h3 style={{fontSize:13,borderBottom:'1px solid var(--ui-border, #ddd)',paddingBottom:8}}>{group}</h3>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,145px),1fr))',gap:12,paddingTop:12}}>
+        {UI.studioButtonVariants.slice(index*6,index*6+6).map(variant => <UI.StudioButton key={variant} variant={variant} aria-label={variant} onClick={()=>setSelected(variant)}>{variant === 'circle-action' ? '+' : variant.replace(/-/g,' ')}</UI.StudioButton>)}
+      </div>
+    </section>)}
+    <p role="status">{selected ? 'Activated: '+selected : 'Select a button to test its action.'}</p>
+  </div>;
+}
 export const collection: Entry[] = [
+  entry('StudioButton','Actions','35 tactile, editorial and motion button treatments.','<StudioButton variant="keyboard">Confirm booking</StudioButton>',()=> <StudioButtonDemo />, [['variant','StudioButtonVariant','35 visual treatments'],['onClick','MouseEventHandler','Native button action']], 'Native button semantics, disabled states and reduced motion.', 'Buttons'),
   entry(
     'ExpandableProductCard',
     'Data display',

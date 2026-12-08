@@ -1123,3 +1123,69 @@
 .us-product-description{color:var(--us-muted);border-bottom:1px solid var(--us-line);padding-bottom:16px}
 @container (min-width:680px){.us-product-content[data-media=true]{grid-template-columns:1fr 1.2fr}}
 @media(prefers-reduced-motion:reduce){.us-product-expand,.us-product-toggle{transition:none}}
+
+.us-studio-button{--studio-accent:#08786e;--studio-gold:#96500b;--studio-danger:#b51d42;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:10px 18px;border:1px solid var(--us-line);border-radius:6px;background:var(--us-paper);color:var(--us-ink);font:inherit;font-weight:550;line-height:1.35;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
+.us-studio-button:focus-visible{outline:2px solid var(--studio-accent);outline-offset:4px}
+.us-studio-button:disabled{opacity:.45;cursor:not-allowed}
+.us-studio-button .us-studio-label{min-width:0;overflow-wrap:anywhere}
+.us-studio-button[data-variant=keyboard]{box-shadow:0 4px 0 var(--us-line)}
+.us-studio-button[data-variant=keyboard]:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.us-studio-button[data-variant=inset]{background:var(--us-soft);box-shadow:inset 0 2px 4px #00000015}
+.us-studio-button[data-variant=inset]:active:not(:disabled){box-shadow:inset 0 4px 7px #00000030}
+.us-studio-button:is([data-variant="3d-pill"],[data-variant="3d-push"],[data-variant=rubber]){background:var(--studio-accent);color:white;border-color:transparent;box-shadow:0 4px 0 #064e47}
+.us-studio-button[data-variant="3d-pill"]{border-radius:999px}
+.us-studio-button:is([data-variant="3d-pill"],[data-variant="3d-push"]):active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.us-studio-button[data-variant=rubber]{background:var(--studio-gold);box-shadow:none}
+.us-studio-button[data-variant=rubber]:active:not(:disabled){transform:scale(.96,1.04)}
+.us-studio-button:is([data-variant=press-panel],[data-variant=cut-corner],[data-variant=blob-morph],[data-variant=shimmer],[data-variant=icon-reveal]){background:var(--us-ink);color:var(--us-paper);border-color:var(--us-ink)}
+.us-studio-button[data-variant=press-panel]:active:not(:disabled){background:var(--us-paper);color:var(--us-ink)}
+.us-studio-button:is([data-variant=editorial],[data-variant=arrow-shift],[data-variant=overline],[data-variant=caps-stretch],[data-variant=underline-center],[data-variant=text-slide]){background:transparent;border-color:transparent}
+.us-studio-button:is([data-variant=editorial],[data-variant=underline-center])::after{content:"";position:absolute;bottom:5px;left:15%;right:15%;height:2px;background:currentColor;transform:scaleX(0);transition:transform .22s}
+.us-studio-button[data-variant=editorial]::after{transform-origin:left}
+.us-studio-button:is([data-variant=editorial],[data-variant=underline-center]):is(:hover,:focus-visible):not(:disabled)::after{transform:scaleX(1)}
+.us-studio-arrow{transition:transform .2s,opacity .2s}
+.us-studio-button[data-variant=arrow-shift]:hover:not(:disabled) .us-studio-arrow{transform:translateX(4px)}
+.us-studio-button[data-variant=overline]{border-radius:0;border-top:2px solid transparent;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.us-studio-button[data-variant=overline]:hover:not(:disabled){border-top-color:currentColor}
+.us-studio-button[data-variant=caps-stretch]{text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.us-studio-button[data-variant=caps-stretch]:hover:not(:disabled){letter-spacing:.12em}
+.us-studio-button[data-variant=text-slide] .us-studio-label{transition:transform .2s}
+.us-studio-button[data-variant=text-slide]:hover:not(:disabled) .us-studio-label{transform:translateY(-3px)}
+.us-studio-button[data-variant=offset-border]{border-radius:0;box-shadow:3px 3px 0 var(--us-line)}
+.us-studio-button[data-variant=offset-border]:hover:not(:disabled){box-shadow:1px 1px 0 var(--us-line)}
+.us-studio-button[data-variant=corner-accent]::after{content:"";position:absolute;right:0;top:0;border-top:10px solid var(--studio-accent);border-left:10px solid transparent}
+.us-studio-button[data-variant=dashed-box]{border-style:dashed;background:transparent}
+.us-studio-button[data-variant=dashed-box]:hover:not(:disabled){border-style:solid;border-color:var(--studio-accent)}
+.us-studio-button[data-variant=split-border]{border-left:4px solid var(--us-ink);border-radius:0}
+.us-studio-button[data-variant=split-border]:hover:not(:disabled){background:var(--us-soft)}
+.us-studio-button[data-variant=border-draw]{border-color:transparent}
+.us-studio-button[data-variant=border-draw]:hover:not(:disabled){border-color:var(--studio-accent)}
+.us-studio-button:is([data-variant=outline-pop],[data-variant=soft-pill],[data-variant=double-fill],[data-variant=icon-reveal]){border-radius:999px}
+.us-studio-button[data-variant=outline-pop]{border-width:2px}
+.us-studio-button[data-variant=outline-pop]:hover:not(:disabled){transform:translateY(-2px);border-color:var(--studio-accent)}
+.us-studio-button[data-variant=cut-corner]{border-radius:0 6px 0 6px}
+.us-studio-button[data-variant=circle-action]{width:44px;height:44px;padding:0;border-radius:50%}
+.us-studio-button[data-variant=soft-pill]{background:var(--us-soft)}
+.us-studio-button[data-variant=sharp-corner]{background:var(--studio-danger);color:white;border-radius:0;border-color:transparent}
+.us-studio-button[data-variant=blob-morph]{border-radius:45% 25% 40% 25%}
+.us-studio-button[data-variant=blob-morph]:hover:not(:disabled){border-radius:25% 45% 25% 40%}
+.us-studio-button[data-variant=glass]{background:color-mix(in srgb,var(--us-paper) 85%,transparent);backdrop-filter:blur(8px)}
+.us-studio-button:is([data-variant=bottom-fill],[data-variant=left-sweep],[data-variant=diagonal-slash],[data-variant=double-fill],[data-variant=liquid-fill],[data-variant=split-reveal],[data-variant=corner-expand]){overflow:hidden}
+.us-studio-button:is([data-variant=bottom-fill],[data-variant=left-sweep],[data-variant=diagonal-slash],[data-variant=double-fill],[data-variant=liquid-fill],[data-variant=split-reveal],[data-variant=corner-expand])::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--studio-accent);transform:scaleY(0);transform-origin:bottom;transition:transform .25s ease}
+.us-studio-button:is([data-variant=left-sweep],[data-variant=diagonal-slash])::before{transform:scaleX(0);transform-origin:left}
+.us-studio-button[data-variant=diagonal-slash]::before{transform:translateX(-110%) skewX(-15deg)}
+.us-studio-button[data-variant=split-reveal]::before{transform-origin:center}
+.us-studio-button[data-variant=corner-expand]::before{transform:scale(0);transform-origin:top left}
+.us-studio-button:is([data-variant=bottom-fill],[data-variant=left-sweep],[data-variant=diagonal-slash],[data-variant=double-fill],[data-variant=liquid-fill],[data-variant=split-reveal],[data-variant=corner-expand]):is(:hover,:focus-visible):not(:disabled){color:white}
+.us-studio-button:is([data-variant=bottom-fill],[data-variant=left-sweep],[data-variant=diagonal-slash],[data-variant=double-fill],[data-variant=liquid-fill],[data-variant=split-reveal],[data-variant=corner-expand]):is(:hover,:focus-visible):not(:disabled)::before{transform:none}
+.us-studio-button[data-variant=liquid-fill]::before{border-radius:50%;inset:-50%}
+.us-studio-button[data-variant=double-fill]::before{transform-origin:top}
+.us-studio-button[data-variant=shimmer]{overflow:hidden}
+.us-studio-button[data-variant=shimmer]::after{content:"";position:absolute;inset:0 auto 0 -40%;width:25%;background:#ffffff22;transform:skewX(-20deg);transition:left .4s}
+.us-studio-button[data-variant=shimmer]:hover:not(:disabled)::after{left:120%}
+.us-studio-button[data-variant=gradient-shift]{background:var(--studio-accent);color:white;border-color:transparent;border-radius:999px}
+.us-studio-button[data-variant=gradient-shift]:hover:not(:disabled){background:#075b53}
+.us-studio-button[data-variant=magnetic-lift]:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 4px 8px #00000015}
+.us-studio-button[data-variant=icon-reveal] .us-studio-arrow{opacity:.65}
+.us-studio-button[data-variant=icon-reveal]:hover:not(:disabled) .us-studio-arrow{opacity:1;transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.us-studio-button,.us-studio-button::before,.us-studio-button::after,.us-studio-button *{transition:none!important;animation:none!important}}
