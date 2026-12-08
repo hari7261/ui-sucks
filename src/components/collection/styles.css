@@ -283,6 +283,7 @@
   max-width: 100%;
 }
 .us-dropzone {
+  grid-template-columns: minmax(0, 1fr);
   border: 1px dashed #bbb;
   padding: 28px 20px;
   display: grid;
@@ -297,6 +298,7 @@
   background: var(--us-soft);
 }
 .us-dropzone input {
+  min-width: 0;
   max-width: 100%;
   font-size: 12px;
 }
@@ -1028,6 +1030,7 @@
     padding: 12px;
   }
   .us-dropzone {
+  grid-template-columns: minmax(0, 1fr);
     padding: 20px 12px;
   }
 }

@@ -21,12 +21,14 @@ try {
     for (const id of ['studio-button', 'expandable-product-card', 'newsletter-signup']) {
       assert(routes.includes('#/' + id), 'Missing catalog entry: ' + id);
     }
+    const overflows = [];
     for(const route of routes) {
       await page.goto(url+route);
       await page.locator('.preview').waitFor();
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow: '+route+' at '+width);
-      assert(await page.locator('.preview').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Preview overflow: '+route+' at '+width);
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) overflows.push('Page: ' + route);
+      if (await page.locator('.preview').evaluate(el => el.scrollWidth > el.clientWidth + 1)) overflows.push('Preview: ' + route);
     }
+    assert.deepEqual(overflows, [], 'Overflowing routes at ' + width + 'px: ' + overflows.join(', '));
     async function open(id){await page.goto(url+'#/'+id);await page.locator('.preview').waitFor();}
     await open('command-palette');
     const trigger=page.getByRole('button',{name:'Open commands'});
